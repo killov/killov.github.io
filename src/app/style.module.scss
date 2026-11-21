@@ -197,6 +197,17 @@ $mobile: 800px;
         pointer-events: auto;
     }
 
+    // navigace se smrskne jako první (a dá se v ní posouvat) — tlačítka
+    // vpravo a přepínač jazyka tak nikdy nevyjedou z obrazovky
+    > nav {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    @media (max-width: 1280px) {
+        gap: 14px;
+    }
+
     @media (max-width: $mobile) {
         top: 14px;
         left: 14px;
@@ -236,11 +247,13 @@ $mobile: 800px;
     padding: 0;
     display: flex;
     gap: 2px;
+    // když se nevejde, posouvá se (aktivní odkaz si App drží ve výřezu)
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
 
-    @media (max-width: $mobile) {
-        overflow-x: auto;
-        scrollbar-width: none;
-        &::-webkit-scrollbar { display: none; }
+    > li {
+        flex-shrink: 0;
     }
 }
 
@@ -261,11 +274,20 @@ $mobile: 800px;
     &:hover {
         color: $text;
     }
+
+    @media (max-width: 1280px) and (min-width: #{$mobile + 1px}) {
+        padding: 6px 7px;
+        letter-spacing: 0.6px;
+    }
 }
 
 .navIndex {
     color: rgba(56, 214, 255, 0.55);
     font-size: 0.62rem;
+
+    @media (max-width: 1280px) and (min-width: #{$mobile + 1px}) {
+        display: none;
+    }
 }
 
 .navLinkActive {
@@ -283,7 +305,12 @@ $mobile: 800px;
     margin-left: auto;
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: 18px;
+
+    @media (max-width: 1280px) {
+        gap: 10px;
+    }
 }
 
 .status {
@@ -296,7 +323,8 @@ $mobile: 800px;
     color: $good;
     white-space: nowrap;
 
-    @media (max-width: $mobile) {
+    // jen ozdoba — na užších oknech uvolní místo navigaci
+    @media (max-width: 1500px) {
         display: none;
     }
 }
@@ -401,13 +429,38 @@ $mobile: 800px;
         inset 0 0 60px rgba(56, 214, 255, 0.05);
     clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
     overflow: hidden;
+    // panel se musí vejít mezi hlavičku a telemetrii (viz panelLayout v App);
+    // co se nevejde, dočte se scrollem stránky — App nastavuje scrollTop (readTrack)
+    // (186 px = odstup od hlavičky a spodního HUD, 44 px = vlastní padding a rámeček)
+    max-height: calc(100vh - 230px);
+    max-height: calc(100svh - 230px);
+
+    @media (max-height: 560px) {
+        max-height: calc(100svh - 190px);
+    }
+
+    // "pokračuje dál" u spodní hrany dlouhého panelu (na mobilu vždy, viz níž)
+    @media (min-width: #{$mobile + 1px}) {
+        .panel[data-long="true"] &::after {
+            content: "";
+            position: sticky;
+            bottom: -24px;
+            display: block;
+            height: 48px;
+            margin: 0 -26px -24px;
+            background: linear-gradient(rgba(3, 10, 24, 0), rgba(3, 10, 24, 0.95));
+            pointer-events: none;
+        }
+    }
 
     @media (max-width: $mobile) {
         padding: 14px 16px 18px;
         // svh = výška i s vysunutými lištami prohlížeče (vh je na iOS vyšší než
         // viditelná plocha); panel se musí vejít mezi navigaci a ukazatel dole
+        // (--hud-bottom = spodní hrana hlavičky, měří App; 124 px = odstup 6,
+        // ukazatel letu 84 a vlastní padding s rámečkem 34)
         max-height: 60vh;
-        max-height: min(72svh, calc(100svh - 190px));
+        max-height: min(72svh, calc(100svh - var(--hud-bottom, 124px) - 124px));
         // text se neposouvá prstem uvnitř panelu (iOS to ve 3D neumí),
         // ale scrollem stránky — App nastavuje scrollTop (readTrack)
         overflow-y: hidden;
@@ -797,9 +850,11 @@ $mobile: 800px;
     color: $text-dim;
     display: -webkit-box;
     -webkit-line-clamp: 4;
+    line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    flex: 1;
+    // žádné flex: 1 — roztažený box by pod ořezem ukázal půlku dalšího řádku
+    flex: none;
 }
 
 .tileProject {
@@ -812,6 +867,8 @@ $mobile: 800px;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    // tlačítka drží u spodní hrany, i když je sousední dlaždice vyšší
+    margin-top: auto;
 }
 
 .tile3d {
@@ -987,6 +1044,23 @@ $mobile: 800px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+
+    // úzký displej: e-mail a lokalita přes celou šířku, ať se adresa neláme
+    @media (max-width: 480px) {
+        [data-contact="email"],
+        [data-contact="location"] {
+            grid-column: 1 / -1;
+        }
+
+        // tři řádky místo dvou — těsnější, ať panel nenaroste
+        .contactItem {
+            padding: 8px 12px;
+        }
+
+        .contactLabel {
+            margin-bottom: 2px;
+        }
+    }
 }
 
 .contactItem {
@@ -1011,7 +1085,7 @@ $mobile: 800px;
     color: $text;
     font-size: 0.88rem;
     text-decoration: none;
-    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 .contactLink:hover {
@@ -1613,7 +1687,7 @@ $mobile: 800px;
     text-transform: uppercase;
     pointer-events: none;
 
-    @media (max-width: $mobile) {
+    @media (max-width: $mobile), (max-height: 560px) {
         display: none;
     }
 }
@@ -1717,7 +1791,7 @@ $mobile: 800px;
     pointer-events: none;
     text-shadow: 0 0 10px rgba(56, 214, 255, 0.6);
 
-    @media (max-width: $mobile) {
+    @media (max-width: $mobile), (max-height: 560px) {
         display: none;
     }
 }
@@ -1775,8 +1849,8 @@ $mobile: 800px;
         border-color: $line;
     }
 
-    // na mobilu jen ikona
-    @media (max-width: $mobile) {
+    // na užším okně jen ikona
+    @media (max-width: 1280px) {
         padding: 4px 7px;
         font-size: 0;
 
@@ -2841,4 +2915,11 @@ $fsd-light: #8fb0ff;
 @keyframes fsdIn {
     from { opacity: 0; transform: translateX(-50%) translateY(12px); }
     to { opacity: 1; transform: translateX(-50%); }
+}
+
+// === Fokus z klávesnice: jednotný, dobře viditelný rámeček ===
+// (na konci souboru, ať přebije dílčí `outline: none` u tlačítek HUD)
+.layout :focus-visible {
+    outline: 2px solid $cyan;
+    outline-offset: 2px;
 }

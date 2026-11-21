@@ -110,11 +110,9 @@ export function buildMetadata(lang: Lang): Metadata {
 }
 
 export const viewport: Viewport = {
-    themeColor: [
-        {media: "(prefers-color-scheme: dark)", color: "#0a0d12"},
-        {media: "(prefers-color-scheme: light)", color: "#f4f5f7"},
-    ],
-    colorScheme: "dark light",
+    // web je vždy tmavý — i ve světlém režimu systému má lišta prohlížeče barvu pozadí
+    themeColor: "#050b18",
+    colorScheme: "dark",
     width: "device-width",
     initialScale: 1,
 };

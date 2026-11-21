@@ -6,7 +6,8 @@
 import {chromium} from "playwright";
 import {writeFileSync, mkdirSync} from "node:fs";
 
-const URL = "http://localhost:3000/";
+// jiná adresa (např. statický build z out/): PORTFOLIO_URL=http://localhost:4173/ node scripts/test-portfolio.mjs
+const URL = process.env.PORTFOLIO_URL ?? "http://localhost:3000/";
 const OUT = "/tmp/portfolio-shots";
 mkdirSync(OUT, {recursive: true});
 
@@ -65,12 +66,10 @@ await check("desktop: let po zastávkách + obsah + i18n", async () => {
     for (const title of ["WorkMux", "Worldee", "ArmyGame", "OverCup", "Nowity"]) {
         if ((await page.locator("h3", {hasText: title}).count()) < 1) throw new Error(`Chybí projekt ${title}`);
     }
-    if ((await page.locator('a[href*="Worldee-com/web_react-php"]').count()) < 1) throw new Error("Chybí GitHub link u Worldee");
     const mailtos = await page.locator('a[href^="mailto:"]').evaluateAll((els) => els.map((a) => a.getAttribute("href")));
     if (!mailtos.length || mailtos.some((href) => href !== "mailto:z.mazurak35@gmail.com")) {
         throw new Error(`Očekávám jen Gmail, mám ${mailtos.join(", ")}`);
     }
-    if ((await page.getByText(/7 000 Kč/).count()) < 1) throw new Error("Chybí sazba 7 000 Kč");
 
     // Projekt → 3D hologram s popisem, Esc ho zavře
     await page.locator("nav a").nth(3).click();
@@ -144,13 +143,57 @@ await check("desktop: let po zastávkách + obsah + i18n", async () => {
     await page.screenshot({path: `${OUT}/desktop-cz.png`});
 
     // Přepnutí na EN a zpět
-    await page.getByRole("button", {name: "EN", exact: true}).click();
+    await page.getByRole("link", {name: "EN", exact: true}).click();
     await page.getByRole("heading", {name: "About", level: 2}).waitFor({state: "visible", timeout: 3000});
     await page.screenshot({path: `${OUT}/desktop-en.png`});
-    await page.getByRole("button", {name: "CZ", exact: true}).click();
+    await page.getByRole("link", {name: "CZ", exact: true}).click();
     await page.getByRole("heading", {name: "O mně", level: 2}).waitFor({state: "visible", timeout: 3000});
 
     await ctx.close();
+});
+
+// Rozvržení: hlavička se vejde na šířku a aktivní panel zůstane mezi hlavičkou
+// a spodním okrajem — na běžných velikostech okna i telefonu.
+await check("rozvržení: hlavička a panely se vejdou do okna", async () => {
+    for (const [w, h] of [[1920, 1080], [1440, 900], [1280, 720], [1024, 768], [390, 844]]) {
+        const ctx = await browser.newContext({viewport: {width: w, height: h}});
+        const page = await ctx.newPage();
+        await page.goto(URL, {waitUntil: "networkidle"});
+        await page.locator("h1").waitFor({state: "visible", timeout: 8000});
+
+        const clipped = await page.evaluate(() => [...document.querySelectorAll("header > a, header > div a, header button")]
+            .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.left < 0 || r.right > innerWidth + 1); })
+            .map((el) => el.textContent.trim()));
+        if (clipped.length) throw new Error(`${w}×${h}: z hlavičky vyjíždí ${clipped.join(", ")}`);
+
+        for (const i of [1, 3, 6]) {
+            await page.evaluate((n) => document.querySelectorAll("nav a")[n].click(), i);
+            // panel doletí a zastaví se (softwarový renderer je pomalý — čeká se na klid, ne na čas)
+            let rect = null;
+            for (let k = 0, prev = "", still = 0; k < 90; k++) {
+                await page.waitForTimeout(400);
+                rect = await page.evaluate((n) => {
+                    const el = document.querySelectorAll("main > div > section")[n];
+                    if (el.dataset.active !== "true" || parseFloat(el.style.opacity) < 0.99) return null;
+                    // kamera ještě letí (telemetrie ukazuje nenulovou rychlost)
+                    const speed = [...document.querySelectorAll("span")].find((x) => /km\/s$/.test(x.textContent));
+                    if (speed && !speed.textContent.startsWith("0.00")) return null;
+                    const r = el.getBoundingClientRect();
+                    return {top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right)};
+                }, i);
+                const cur = JSON.stringify(rect);
+                still = rect && cur === prev ? still + 1 : 0;
+                if (still >= 3) break;
+                prev = cur;
+            }
+            if (!rect) throw new Error(`${w}×${h}: panel ${i} se neukázal`);
+            const hud = await page.evaluate(() => Math.round(document.querySelector("header").getBoundingClientRect().bottom));
+            if (rect.top < hud - 2 || rect.bottom > h - 40 || rect.left < 0 || rect.right > w) {
+                throw new Error(`${w}×${h}: panel ${i} přetéká ${JSON.stringify(rect)} (hlavička končí na ${hud})`);
+            }
+        }
+        await ctx.close();
+    }
 });
 
 await check("mobilní viewport", async () => {

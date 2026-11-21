@@ -170,7 +170,7 @@ const item = (i: number) => ({
  * Kde má panel viset, když kamera dorazí na zastávku (střed v NDC + natočení).
  * Na desktopu vlevo/vpravo od planety a stočený ke středu, na mobilu dole.
  */
-function panelLayout(placement: PanelPlacement, w: number, h: number): PanelLayout {
+function panelLayout(placement: PanelPlacement, w: number, h: number, hudBottom: number): PanelLayout {
     const W = window.innerWidth;
     const H = window.innerHeight;
     const margin = (vw: number, min: number) => Math.max(W * vw, min);
@@ -179,7 +179,8 @@ function panelLayout(placement: PanelPlacement, w: number, h: number): PanelLayo
     let yaw = 0;
     if (W <= 800) {
         // spodek panelu nad ukazatelem letu; h je skutečná výška (CSS ji omezí na viditelnou plochu)
-        cy = H - 84 - Math.min(h, H - 190) / 2;
+        // a horní hrana pod navigací (CSS max-height u .frame s tím počítá)
+        cy = Math.max(H - 84 - Math.min(h, H - 190) / 2, hudBottom + 6 + h / 2);
     } else if (placement === "left") {
         cx = margin(0.05, 40) + w / 2;
         yaw = 0.16;
@@ -194,6 +195,16 @@ function panelLayout(placement: PanelPlacement, w: number, h: number): PanelLayo
         cx = margin(0.06, 40) + w / 2;
         cy = 96 + h / 2;
         yaw = 0.12;
+    }
+    if (W > 800) {
+        // panel nesmí zajet pod hlavičku ani do telemetrie / ukazatele letu dole
+        // (výšku mu na to omezuje CSS max-height u .frame — drž v souladu)
+        // (telefon naležato má vlastní, těsnější pravidla — viz konec style.module.scss)
+        const short = H <= 560;
+        // natočený panel je u bližší hrany o pár px vyšší
+        const top = hudBottom + (short ? 6 : 14) + Math.abs(yaw) * 50;
+        const bottom = H - (H <= 500 ? 14 : short ? 84 : 116);
+        cy = Math.max(Math.min(cy, bottom - h / 2), top + h / 2);
     }
     return {ndcX: (cx / W) * 2 - 1, ndcY: -((cy / H) * 2 - 1), yaw};
 }
@@ -623,6 +634,8 @@ function Experience() {
     langRef.current = lang;
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const stageRef = useRef<HTMLElement>(null);
+    const hudRef = useRef<HTMLElement>(null);
+    const navRef = useRef<HTMLUListElement>(null);
     const cam3dRef = useRef<HTMLDivElement>(null);
     const universeRef = useRef<Universe | null>(null);
     const panelRefs = useRef<Array<HTMLElement | null>>([]);
@@ -817,6 +830,9 @@ function Experience() {
 
 
     const layoutPanels = useCallback(() => {
+        // výška hlavičky (na mobilu víc řádků) omezuje výšku panelů — CSS si ji bere z proměnné
+        const hudBottom = hudRef.current?.getBoundingClientRect().bottom ?? 56;
+        stageRef.current?.style.setProperty("--hud-bottom", `${Math.round(hudBottom)}px`);
         // přesah textu panelů (na desktopu 0 — panel se vejde celý)
         // (měří se obsah, ne scrollHeight — ten nafukuje animovaná skenovací linka)
         readsRef.current = panelRefs.current.map((el) => {
@@ -824,7 +840,10 @@ function Experience() {
             const content = frame?.querySelector<HTMLElement>(`.${style.panelContent}`);
             if (!frame || !content) return 0;
             const px = (v: string) => parseFloat(v) || 0;
-            // + přechod "pokračuje dál" (::after za obsahem, jen na mobilu)
+            // delší než povolená výška → zapne se přechod "pokračuje dál" (na mobilu je vždy)
+            const rawEnd = content.offsetTop + content.offsetHeight + px(getComputedStyle(frame).paddingBottom);
+            el!.dataset.long = String(rawEnd > frame.clientHeight + 1);
+            // + ten přechod (::after za obsahem)
             const fade = getComputedStyle(frame, "::after");
             const fadeH = fade.content && fade.content !== "none" ? px(fade.height) + px(fade.marginTop) + px(fade.marginBottom) : 0;
             const end = content.offsetTop + content.offsetHeight + fadeH + px(getComputedStyle(frame).paddingBottom);
@@ -835,7 +854,7 @@ function Experience() {
         if (!universe) return;
         universe.setPanelLayouts(STATIONS.map((s, i) => {
             const el = panelRefs.current[i];
-            return panelLayout(s.placement, el?.offsetWidth ?? 500, el?.offsetHeight ?? 400);
+            return panelLayout(s.placement, el?.offsetWidth ?? 500, el?.offsetHeight ?? 400, hudBottom);
         }));
     }, []);
 
@@ -1060,6 +1079,15 @@ function Experience() {
         return () => cancelAnimationFrame(frame);
     }, [lang, layoutPanels]);
 
+    // úzká navigace se posouvá — aktivní odkaz drž ve výřezu (bez scrollIntoView, ten by hýbal stránkou)
+    useEffect(() => {
+        const list = navRef.current;
+        const link = list?.children[active] as HTMLElement | undefined;
+        if (!list || !link || list.scrollWidth <= list.clientWidth) return;
+        const left = link.offsetLeft - list.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
+        list.scrollTo({left: Math.max(0, left), behavior: reducedRef.current ? "auto" : "smooth"});
+    }, [active, lang]);
+
     // neaktivní panely nejdou fokusovat klávesnicí
     useEffect(() => {
         panelRefs.current.forEach((el, i) => {
@@ -1116,12 +1144,12 @@ function Experience() {
                 </g>
             </svg>
 
-            <header className={style.hud}>
+            <header ref={hudRef} className={style.hud}>
                 <a href="#main" className={style.brand} onClick={(e) => { e.preventDefault(); goTo(0); }}>
                     <span className={style.brandMark} aria-hidden="true">◢</span> KILLOV<span className={style.brandOs}>.OS</span>
                 </a>
                 <nav aria-label="Sekce webu">
-                    <ul className={style.navList}>
+                    <ul ref={navRef} className={style.navList}>
                         {STATIONS.map((s, i) => <li key={s.id}>{navLink(i)}</li>)}
                     </ul>
                 </nav>
