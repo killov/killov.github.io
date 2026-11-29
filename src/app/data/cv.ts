@@ -67,7 +67,7 @@ const en: Cv = {
     summary: [
         "Hands-on senior engineer with <strong>almost 20 years of programming</strong> and <strong>7 years building a production travel platform</strong>. At Worldee I'm the <strong>main backend author</strong> of the core monolith — 86 of its 130 backend services — across PHP/Nette, React/TypeScript, C#/.NET and AWS.",
         "Having run the project, not just coded it, I think in business terms: I turn product goals into priorities and estimates, discuss trade-offs with product and management and ship what moves the business — tour sales, payments, flights, upsells — without breaking production.",
-        "For the last two years I've been all-in on <strong>AI-native development</strong>: I work with Claude Code, MCP servers and parallel agents every day and build my own agent orchestrator, <strong>WorkMux</strong>. Running several agents in parallel makes me many times faster than before — and I still review and verify everything that ships.",
+        "For the last two years I've been all-in on <strong>AI-native development</strong>: I work with Claude Code, MCP servers and parallel agents every day and build my own agent orchestrator, <strong>WorkMux</strong>, which can run a whole company. Running several agents in parallel makes me many times faster than before — and I still review and verify everything that ships.",
     ],
     stats: [
         {value: "~20", label: "years of programming"},
@@ -146,7 +146,7 @@ const en: Cv = {
             url: "https://www.workmux.com",
             role: "founder & sole developer",
             period: "2025 –",
-            desc: "AI agent orchestrator for developers: every agent (Claude Code, Codex) gets its own isolated Docker Compose stack, web terminal and diff review that loops back to the agent — on your machine, driven from a browser or phone. Remote host agent over multiplexed mTLS WebSockets, multi-tenant cloud, OAuth-secured MCP API with 600+ tools, Electron app, backed by ~4,700 automated test files. This CV was built with it.",
+            desc: "AI agent orchestrator for developers and whole companies. Every agent (Claude Code, Codex) gets an isolated Docker Compose stack and PR-style diff review that loops back to it — on your machine, from a browser or phone. On top: AI bots as employees, org chart, OKR goals linked to tasks, task boards and bot meetings with people. Remote agent over mTLS, multi-tenant cloud, OAuth MCP API with 600+ tools, Electron; ~4,700 automated test files. This CV was built with it.",
             stack: ["TypeScript", "Next.js", "Bun", "Docker", "PostgreSQL", "Redis", "Electron", "MCP"],
         },
         {
@@ -175,8 +175,8 @@ const en: Cv = {
             name: "Drive · OverCup",
             url: "https://drive.in.workmux.com/",
             role: "games",
-            desc: "Drive: multiplayer 3D open world of the whole Czech Republic (~5M buildings from OpenStreetMap and terrain data, tile streaming). OverCup: realtime portal with 35 two-player games, Elo ratings and tournaments, evolved from a 2018 prototype.",
-            stack: ["Three.js", "WebGL", "Next.js", "socket.io", "Redis"],
+            desc: "Drive: multiplayer 3D open world of the whole Czech Republic (~5M buildings from OpenStreetMap and terrain data, tile streaming). OverCup: realtime portal with 35 two-player games on my Nowity framework (PostgreSQL), Elo ratings and tournaments.",
+            stack: ["Three.js", "WebGL", "Next.js", "Nowity", "PostgreSQL"],
         },
         {
             name: "PHP open source",
@@ -235,7 +235,7 @@ const cs: Cv = {
     summary: [
         "Senior vývojář, který kód píše, ne jen řídí: <strong>programuju skoro 20 let</strong> a <strong>7 let stavím produkční travel platformu</strong>. Ve Worldee jsem <strong>hlavní autor backendu</strong> — 86 ze 130 backendových služeb — napříč PHP/Nette, React/TypeScriptem, C#/.NET a AWS.",
         "Projekt jsem i řídil, takže myslím byznysově: z cílů produktu dělám priority a odhady, s produktem a vedením řeším kompromisy a dodávám to, co firmě vydělává — prodej zájezdů, platby, letenky, upsely — bez rozbití produkce.",
-        "Poslední dva roky jedu naplno v <strong>AI-native vývoji</strong>: s Claude Code, MCP servery a paralelními agenty pracuju denně a stavím vlastní orchestrátor agentů <strong>WorkMux</strong>. Díky více agentům paralelně jsem několikanásobně rychlejší než dřív — a všechno, co jde ven, si pořád ověřím.",
+        "Poslední dva roky jedu naplno v <strong>AI-native vývoji</strong>: s Claude Code, MCP servery a paralelními agenty pracuju denně a stavím vlastní orchestrátor agentů <strong>WorkMux</strong>, ve kterém jde řídit celou firmu. Díky více agentům paralelně jsem několikanásobně rychlejší než dřív — a všechno, co jde ven, si pořád ověřím.",
     ],
     stats: [
         {value: "~20", label: "let programování"},
@@ -314,7 +314,7 @@ const cs: Cv = {
             url: "https://www.workmux.com",
             role: "zakladatel a jediný vývojář",
             period: "2025 –",
-            desc: "Orchestrátor AI agentů pro vývojáře: každý agent (Claude Code, Codex) má vlastní izolovaný Docker Compose stack, webový terminál a review diffů, které se vrací agentovi — na tvém stroji, ovládané z prohlížeče i mobilu. Vzdálený agent přes multiplexované mTLS WebSockety, multi-tenant cloud, MCP API za OAuth s 600+ nástroji, Electron a ~4 700 souborů automatických testů. Tenhle životopis vznikl v něm.",
+            desc: "Orchestrátor AI agentů pro vývojáře i celé firmy. Každý agent (Claude Code, Codex) má izolovaný Docker Compose stack a review diffů jako pull request, které se vrací agentovi — na tvém stroji, z prohlížeče i mobilu. Nad tím AI boti jako zaměstnanci, firemní struktura, OKR cíle navázané na úkoly, úkolové desky a schůzky botů s lidmi. Vzdálený agent přes mTLS, multi-tenant cloud, MCP API za OAuth s 600+ nástroji, Electron; ~4 700 souborů automatických testů. Tenhle životopis vznikl v něm.",
             stack: ["TypeScript", "Next.js", "Bun", "Docker", "PostgreSQL", "Redis", "Electron", "MCP"],
         },
         {
@@ -343,8 +343,8 @@ const cs: Cv = {
             name: "Drive · OverCup",
             url: "https://drive.in.workmux.com/",
             role: "hry",
-            desc: "Drive: multiplayer 3D open world celého Česka (~5 milionů budov z OpenStreetMap a výškových dat, streamování po dlaždicích). OverCup: realtime portál s 35 hrami pro dva, Elo žebříčkem a turnaji, vyrostl z prototypu z roku 2018.",
-            stack: ["Three.js", "WebGL", "Next.js", "socket.io", "Redis"],
+            desc: "Drive: multiplayer 3D open world celého Česka (~5 milionů budov z OpenStreetMap a výškových dat, streamování po dlaždicích). OverCup: realtime portál s 35 hrami pro dva na mém frameworku Nowity (PostgreSQL), Elo žebříček a turnaje, vyrostl z prototypu z roku 2018.",
+            stack: ["Three.js", "WebGL", "Next.js", "Nowity", "PostgreSQL"],
         },
         {
             name: "PHP open source",

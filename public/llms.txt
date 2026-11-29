@@ -39,12 +39,12 @@ Czech: https://killov.github.io/ · English: https://killov.github.io/en/
 
 ## Projects
 
-- [WorkMux](https://www.workmux.com) — AI agent orchestrator for developers: every agent (Claude Code, Codex) gets its own isolated Docker Compose stack, web terminal and PR-style diff review, on your own machine, controlled from browser or phone; remote agent over mTLS, multi-tenant cloud, OAuth MCP API, Electron.
+- [WorkMux](https://www.workmux.com) — AI agent orchestrator for developers and whole companies (AI bots as employees with memory and scheduled jobs, org chart, OKR goals linked to tasks, task boards, company Disk, bot meetings with people): every agent (Claude Code, Codex) gets its own isolated Docker Compose stack, web terminal and PR-style diff review, on your own machine, controlled from browser or phone; remote agent over mTLS, multi-tenant cloud, OAuth MCP API, Electron.
 - [Ironbean](https://github.com/killov/ironbean) — open-source DI/IoC container for TypeScript (npm), 6-package monorepo, 26 releases, ~15k npm downloads/year, 7⭐; used in Worldee production.
 - Nowity / Nowity Space — realtime data framework over PostgreSQL logical replication + MobX; multi-tenant CMS and Next.js hosting on top.
 - SecondBrain — Notion-style knowledge base with its own OAuth 2.1 server and a 74-tool MCP server.
 - [Drive](https://drive.in.workmux.com/) — multiplayer 3D driving across the whole Czech Republic from OpenStreetMap (~5M buildings).
-- [OverCup](https://www.overcup.net/) — realtime portal with 35 two-player games, Elo ratings and tournaments.
+- [OverCup](https://www.overcup.net/) — realtime portal with 35 two-player games on Next.js 16 and the Nowity realtime framework (PostgreSQL, Prisma), Elo ratings and tournaments.
 - PHP open source — Sign in with Apple for PHP (~52k Packagist downloads), PHPStan banned-double-equals extension (~48k downloads).
 
 ## Optional

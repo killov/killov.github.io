@@ -118,6 +118,8 @@ export const DemoViewer: React.FC<{
     const [items] = useState(() => (guided ? demos.filter((d) => d.fsd !== false) : demos));
     const [index, setIndex] = useState(() => clamp(start, 0, items.length - 1));
     const [cue, setCue] = useState(-1);
+    /** výřez aktuálního komentáře platí (u videa jen do cue.until) */
+    const [boxOn, setBoxOn] = useState(true);
     const [paused, setPaused] = useState(false);
     const [finished, setFinished] = useState(false);
     const [voice, setVoice] = useState(() => voiceInit ?? (typeof localStorage === "undefined" || localStorage.getItem(VOICE_KEY) !== "0"));
@@ -136,12 +138,14 @@ export const DemoViewer: React.FC<{
     onDoneRef.current = onDone;
     const item = items[index];
     const current: DemoCue | undefined = cue >= 0 ? item.cues[cue] : undefined;
-    const cam = camera(current?.box);
+    const box = boxOn ? current?.box : undefined;
+    const cam = camera(box);
 
     const go = useCallback((i: number) => {
         setFinished(false);
         setPaused(false);
         setCue(-1);
+        setBoxOn(true);
         setIndex((i + items.length) % items.length);
         setRound((r) => r + 1);
     }, [items.length]);
@@ -196,6 +200,7 @@ export const DemoViewer: React.FC<{
         let ended = false;
         let leaving = false;
         let frame = 0;
+        let boxUntil: number | undefined;
         const onEnded = () => {
             ended = true;
         };
@@ -206,6 +211,10 @@ export const DemoViewer: React.FC<{
             if (!alive) return;
             frame = requestAnimationFrame(tick);
             if (pausedRef.current) return;
+            if (boxUntil !== undefined && video.currentTime >= boxUntil) {
+                boxUntil = undefined;
+                setBoxOn(false);
+            }
             const c = item.cues[next];
             if (c && video.currentTime >= (c.at ?? 0)) {
                 if (speaking) {
@@ -216,6 +225,8 @@ export const DemoViewer: React.FC<{
                 }
                 const n = next++;
                 setCue(n);
+                setBoxOn(true);
+                boxUntil = c.until;
                 speaking = true;
                 void speakCue(c, false).then(() => {
                     speaking = false;
@@ -314,15 +325,15 @@ export const DemoViewer: React.FC<{
                             {item.type === "video"
                                 ? <DemoVideo ref={videoRef} item={item} lang={lang} className={style.demoMedia}/>
                                 : <img className={style.demoMedia} src={demoThumb(item, lang)} alt={t(item.captionKey)}/>}
-                            {current?.box && (
+                            {box && (
                                 <span
                                     key={cue}
                                     className={style.demoFocus}
                                     style={{
-                                        left: `${current.box[0]}%`,
-                                        top: `${current.box[1]}%`,
-                                        width: `${current.box[2]}%`,
-                                        height: `${current.box[3]}%`,
+                                        left: `${box[0]}%`,
+                                        top: `${box[1]}%`,
+                                        width: `${box[2]}%`,
+                                        height: `${box[3]}%`,
                                     }}
                                     aria-hidden="true"
                                 />

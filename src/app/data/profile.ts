@@ -47,6 +47,11 @@ export interface DemoCue {
     at?: number;
     say: string;
     box?: DemoBox;
+    /**
+     * u videa: čas (s), kdy výřez zmizí a kamera se vrátí na celý záběr —
+     * video má vlastní střihy a zoomy, výřez smí platit jen do dalšího střihu
+     */
+    until?: number;
 }
 
 /**
@@ -178,12 +183,12 @@ export const projects: Project[] = [
                 type: "video", src: "/demos/workmux/product", aspect: 16 / 9, captionKey: "demo.workmux.product",
                 cues: [
                     {at: 0.5, say: "fsd.say.demo-workmux-product-1"},
-                    {at: 4.6, say: "fsd.say.demo-workmux-product-2", box: [0, 8, 18, 72]},
-                    {at: 10.5, say: "fsd.say.demo-workmux-product-3", box: [0, 24, 100, 54]},
+                    {at: 4.6, say: "fsd.say.demo-workmux-product-2", box: [0, 6, 33, 76], until: 9.8},
+                    {at: 10.5, say: "fsd.say.demo-workmux-product-3", box: [0, 25, 100, 55], until: 14.2},
                     {at: 17.2, say: "fsd.say.demo-workmux-product-4"},
                     {at: 25.5, say: "fsd.say.demo-workmux-product-5"},
-                    {at: 36.5, say: "fsd.say.demo-workmux-product-6", box: [4, 30, 48, 55]},
-                    {at: 45, say: "fsd.say.demo-workmux-product-7", box: [15, 0, 22, 100]},
+                    {at: 36.5, say: "fsd.say.demo-workmux-product-6"},
+                    {at: 45, say: "fsd.say.demo-workmux-product-7", box: [35, 0, 30, 100], until: 51.8},
                     {at: 53, say: "fsd.say.demo-workmux-product-8"},
                 ],
             },
@@ -263,7 +268,7 @@ export const projects: Project[] = [
         title: "OverCup",
         kind: "game",
         descKey: "projects.overcup.desc",
-        tags: ["Next.js 15", "React 19", "socket.io", "Redis", "MySQL"],
+        tags: ["Next.js 16", "Nowity", "PostgreSQL", "Prisma", "WebSocket"],
         href: "https://www.overcup.net/",
         demos: [
             {
@@ -271,19 +276,19 @@ export const projects: Project[] = [
                 cues: [
                     {at: 0.5, say: "fsd.say.demo-overcup-piskvorky-1", box: [0, 28, 77, 72]},
                     {at: 6, say: "fsd.say.demo-overcup-piskvorky-2"},
-                    {at: 13.5, say: "fsd.say.demo-overcup-piskvorky-3", box: [77, 10, 23, 12]},
-                    {at: 17.6, say: "fsd.say.demo-overcup-piskvorky-4", box: [2, 48, 22, 11]},
-                    {at: 21, say: "fsd.say.demo-overcup-piskvorky-5", box: [17, 16, 43, 64]},
-                    {at: 30, say: "fsd.say.demo-overcup-piskvorky-6", box: [0, 17, 77, 83]},
+                    {at: 13.5, say: "fsd.say.demo-overcup-piskvorky-3", box: [77, 6, 23, 29], until: 16.8},
+                    {at: 17.6, say: "fsd.say.demo-overcup-piskvorky-4", box: [2, 47, 22, 10], until: 20.2},
+                    {at: 21, say: "fsd.say.demo-overcup-piskvorky-5", box: [15, 14, 46, 78]},
+                    {at: 30, say: "fsd.say.demo-overcup-piskvorky-6", box: [0, 15, 77, 85]},
                     {at: 33, say: "fsd.say.demo-overcup-piskvorky-7", box: [77, 18, 23, 22]},
                 ],
             },
             {
                 type: "video", src: "/demos/overcup/sachy", aspect: 1280 / 800, captionKey: "demo.overcup.sachy",
                 cues: [
-                    {at: 1.5, say: "fsd.say.demo-overcup-sachy-1", box: [14, 21, 50, 67]},
-                    {at: 6, say: "fsd.say.demo-overcup-sachy-2", box: [14, 21, 50, 67]},
-                    {at: 12, say: "fsd.say.demo-overcup-sachy-3", box: [32, 26, 20, 22]},
+                    {at: 1.5, say: "fsd.say.demo-overcup-sachy-1", box: [13, 17, 50, 71]},
+                    {at: 6, say: "fsd.say.demo-overcup-sachy-2", box: [13, 17, 50, 71]},
+                    {at: 12, say: "fsd.say.demo-overcup-sachy-3", box: [34, 25, 19, 30], until: 15.3},
                     {at: 15.5, say: "fsd.say.demo-overcup-sachy-4", box: [0, 22, 77, 78]},
                 ],
             },

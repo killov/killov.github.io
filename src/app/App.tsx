@@ -255,7 +255,7 @@ const MachineReadableProfile: React.FC = () => {
                 <strong>CV:</strong> killov.github.io/en/cv/ (PDF: killov.github.io/cv/Zdenek-Mazurak-CV.pdf).
             </p>
             <p>
-                <strong>Vlastní projekty:</strong> WorkMux (AI agenti, každý s vlastním Docker Compose stackem na vlastním stroji, www.workmux.com), Drive (multiplayer 3D jízda po Česku, drive.in.workmux.com), Ironbean (DI knihovna na npm, 7⭐), Nowity (realtime framework nad PostgreSQL a MobX, na něm multi-tenant CMS Nowity Space), OverCup (online deskovky pro dva, www.overcup.net), ArmyGame (online strategie, zatím nevydaná).
+                <strong>Vlastní projekty:</strong> WorkMux (AI agenti, každý s vlastním Docker Compose stackem na vlastním stroji; řízení celé firmy — AI boti jako zaměstnanci, firemní struktura, OKR cíle a úkoly; www.workmux.com), Drive (multiplayer 3D jízda po Česku, drive.in.workmux.com), Ironbean (DI knihovna na npm, 7⭐), Nowity (realtime framework nad PostgreSQL a MobX, na něm multi-tenant CMS Nowity Space), OverCup (online deskovky pro dva na realtime frameworku Nowity, www.overcup.net), ArmyGame (online strategie, zatím nevydaná).
             </p>
             <p>
                 <strong>Kontakt:</strong> z.mazurak35@gmail.com · github.com/killov.

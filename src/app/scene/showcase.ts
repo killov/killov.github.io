@@ -517,7 +517,7 @@ function placeLabels(group: THREE.Group, parts: THREE.Object3D[], labels: string
 
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
-// --- OverCup: realtime portál 1v1 deskovek, stav partií v Redisu ---
+// --- OverCup: realtime portál 1v1 deskovek, realtime přes Nowity nad Postgresem ---
 function overcup(labels: string[]): Showcase {
     const group = new THREE.Group();
     const parts: THREE.Object3D[] = [];
