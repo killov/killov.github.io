@@ -28,24 +28,27 @@ export const messages: Record<Lang, Dict> = {
         "nav.experience": "Zkušenosti",
         "nav.education": "Vzdělání",
         "nav.contact": "Kontakt",
+        "nav.cv": "Životopis",
 
         // hero
-        "hero.availability": "Senior backend ve Worldee · buduju WorkMux",
-        "hero.role": "Senior full-stack · Backend · AI nástroje pro vývojáře",
+        "hero.availability": "Head of Backend ve Worldee · buduju WorkMux",
+        "hero.role": "Senior full-stack / backend vývojář · PHP · TypeScript · .NET · AI",
         "hero.tagline":
-            "Přes 6 let držím backend travel platformy Worldee (PHP/Nette, C#/.NET, React/MobX). Vedle toho stavím WorkMux — cloudový AI orchestrátor pro vývojáře — a 3D multiplayer hru Drive.",
+            "Programuju skoro 20 let. Od roku 2019 vedu backend travel platformy Worldee (PHP/Nette, C#/.NET, React/MobX) — 8 162 commitů, hlavní autor backendu. Poslední dva roky jedu naplno v AI a stavím WorkMux, orchestrátor AI agentů pro vývojáře.",
         "hero.cta.contact": "Napiš mi",
+        "hero.cta.cv": "Životopis",
+        "hero.cta.pdf": "CV ke stažení (PDF)",
         "hero.cta.github": "GitHub",
 
         // about
         "about.title": "O mně",
         "about.p1":
-            "Programuju od 12 let a stavím webové aplikace — nejvíc mě baví ty realtime. Jsem backend a platform inženýr z Olomouce; přes 6 let držím celou vertikálu produkčního travel monolitu Worldee — PHP/Nette backend, React/MobX + Next.js frontend i C#/.NET mikroservices.",
+            "Programuju skoro 20 let — od vlastních her a webů po produkční systémy, na kterých stojí byznys. Ve Worldee jsem Head of Backend: od roku 2019 držím celou vertikálu travel monolitu — PHP/Nette backend, React/MobX + Next.js frontend, C#/.NET mikroservices nad ScyllaDB, platby a letenky. Jsem hlavní autor backendu (8 162 commitů) i reviewer, a protože jsem projekt řídil, myslím i byznysově: priority, odhady, dopad na obchod.",
         "about.p2":
-            "Teď jsem hodně přesedlal na AI a snažím se překonávat její limity — stavím vlastní AI nástroje pro vývojáře (WorkMux, Claude Code harness) i open-source (Ironbean, 7⭐). Baví mě výkon, stabilita a minimální cílené zásahy; výsledky AI si vždycky ověřuju.",
-        "about.stat.years": "let praxe",
-        "about.stat.repos": "veřejných repozitářů",
-        "about.stat.commits": "commitů za 6 let v hlavním projektu",
+            "Poslední dva roky jsem AI blázen: s agenty (Claude Code, MCP) pracuju denně a stavím vlastní AI orchestrátor WorkMux — za posledních 12 měsíců přes 5 500 commitů ve vlastních projektech, víc než za celých 10 let předtím. Vlastní DI knihovna Ironbean mě naučila návrhové vzory do hloubky (IoC, scopes, factory, dekorátory, testovatelnost). Výsledky AI si vždycky ověřuju.",
+        "about.stat.years": "let programování",
+        "about.stat.repos": "vlastních repozitářů",
+        "about.stat.commits": "commitů v produkci Worldee",
         "about.stat.stars": "hvězd na Ironbean",
 
         // stack
@@ -72,13 +75,13 @@ export const messages: Record<Lang, Dict> = {
         "projects.kind.game": "Online hra",
         "projects.visit": "Otevřít",
         "projects.workmux.desc":
-            "Každý AI agent má vlastní stack — kopii repa, kontejnery a služby z Docker Compose, přímo na tvém stroji a ovládané z prohlížeče i z mobilu. Claude Code i Codex, review diffů jako pull request, Go agent přes mTLS, Electron. Můj hlavní projekt, víc na www.workmux.com.",
+            "Každý AI agent má vlastní stack — kopii repa, kontejnery a služby z Docker Compose, přímo na tvém stroji a ovládané z prohlížeče i z mobilu. Claude Code i Codex, review diffů jako pull request, vzdálený agent přes mTLS, Electron. Můj hlavní projekt, víc na www.workmux.com.",
         "projects.armygame.desc":
             "Moje online strategická hra v prohlížeči — PHP backend s WebSocket serverem a herním daemonem, mapa ve WebGL, MySQL. Zatím není venku.",
         "projects.ironbean.desc":
-            "Vlastní DI knihovna pro TS/JS (core/react/react-router/jasmine). 7⭐, 455 commitů za 6 let, port i do Dartu.",
+            "Vlastní DI knihovna pro TS/JS (core/react/react-router/jasmine). 7⭐, 500+ commitů od 2020, ~15 tisíc stažení z npm za rok, port i do Dartu.",
         "projects.worldee.desc":
-            "Hlavní vývojář produkčního travel monolitu (8 381 commitů od 2020). PHP/Nette backend, React/MobX admin, C#/.NET FlightService + CarRentalService na ScyllaDB, async translate workflow nad Gemini a Stripe platby.",
+            "Hlavní vývojář produkčního travel monolitu (8 162 commitů od 2020). PHP/Nette backend, React/MobX admin, prodej zájezdů se stavovým automatem, Stripe platby, letenky a hotely (Kiwi, Skyscanner, RateHawk), C#/.NET FlightService na ScyllaDB a AI nad Gemini.",
         "projects.nowity.desc":
             "Realtime framework nad PostgreSQL, Ironbeanem a Next.js. Změny z databáze tečou do prohlížeče jako patche po transakcích, v prohlížeči žijí živé MobX objekty, oprávnění jsou přímo v dotazech a zápisy běží optimisticky. Stojí na něm Nowity Space — multi-tenant CMS s hostingem Next.js webů.",
         "projects.drive.desc":
@@ -87,9 +90,9 @@ export const messages: Record<Lang, Dict> = {
         // experience
         "experience.title": "Zkušenosti",
         "experience.worldee.desc":
-            "Senior backend / full-stack vývojář. PHP/Nette API a admin, C#/.NET mikroservices (FlightService, CarRentalService) nad ScyllaDB a PostgreSQL, frontend v React/MobX/Next.js, async stack (ReactPHP, Redis, SQS), integrace Stripe a Gemini. Migrace na PHP 8.4, CI/CD v GitHub Actions.",
+            "Hlavní autor backendu (43 % všech backendových commitů, 86 ze 130 služeb) a reviewer. Od nuly REST API pro mobilní appku, prodej zájezdů se stavovým automatem, Stripe platby, letenky a hotely, event-driven fronty (RabbitMQ/SQS), migrace PHP 7 → 8.4. Poslední dva roky AI v produkci: Gemini, OpenAI a MCP server pro AI agenty.",
         "experience.quadient.desc":
-            "Vývoj enterprise software v C#/.NET.",
+            "Vývoj v produktovém týmu mezinárodní softwarové firmy — první velká firma, procesy, code review a týmová práce.",
 
         // education
         "education.title": "Vzdělání",
@@ -97,11 +100,13 @@ export const messages: Record<Lang, Dict> = {
         // contact
         "contact.title": "Kontakt",
         "contact.subtitle":
-            "Ozvi se — rád proberu WorkMux, AI nástroje pro vývojáře nebo cokoliv z backendu.",
+            "Ozvi se — rád proberu backend, AI ve vývoji nebo WorkMux. Životopis si můžeš stáhnout jako PDF.",
         "contact.email.label": "E-mail",
         "contact.github.label": "GitHub",
         "contact.linkedin.label": "LinkedIn",
         "contact.location.label": "Lokalita",
+        "contact.cv.label": "Životopis",
+        "contact.cv.web": "Online",
         "contact.location.value": "Olomouc, Česko",
 
         // common
@@ -188,10 +193,10 @@ export const messages: Record<Lang, Dict> = {
         // 3D hologramy projektů: l = popisky ve 3D, b = krátké body vedle
         "projects.workmux.l1": "Vlastní stack",
         "projects.workmux.l2": "Docker Compose",
-        "projects.workmux.l3": "Go agent · mTLS",
+        "projects.workmux.l3": "Agent · mTLS",
         "projects.workmux.b1": "Pustí víc AI agentů naráz — každého s vlastním Docker Compose stackem",
         "projects.workmux.b2": "Diff zkontroluješ jako pull request, agentovi odpovíš i z mobilu",
-        "projects.workmux.b3": "Desktop app v Electronu, agent v Go přes mTLS",
+        "projects.workmux.b3": "Desktop app v Electronu, vzdálený agent (TS/Bun) přes mTLS",
         "projects.ironbean.l1": "Kontejner",
         "projects.ironbean.l2": "Služba",
         "projects.ironbean.l3": "Komponenta",
@@ -279,25 +284,25 @@ export const messages: Record<Lang, Dict> = {
         "sc.about-pilot.l2": "Backend · Full-stack",
         "sc.about-pilot.l3": "Běžec",
         "sc.about-pilot.b1": "Backend a platform inženýr z Olomouce",
-        "sc.about-pilot.b2": "6+ let na backendu Worldee",
+        "sc.about-pilot.b2": "Head of Backend ve Worldee od 2019",
         "sc.about-pilot.b3": "Po práci běhám — vytrvalost se hodí i v kódu",
-        "sc.about-years.title": "6+ let praxe",
+        "sc.about-years.title": "Skoro 20 let kódu",
         "sc.about-years.l1": "Quadient",
         "sc.about-years.l2": "Worldee",
         "sc.about-years.l3": "WorkMux",
-        "sc.about-years.b1": "2018: začátky v Quadientu (C#/.NET)",
-        "sc.about-years.b2": "Od 2019 ve Worldee na backendu",
-        "sc.about-years.b3": "Dnes: vlastní AI nástroje pro vývojáře",
-        "sc.about-repos.title": "~35 repozitářů",
+        "sc.about-years.b1": "Vlastní hry a weby od dětství, od 2018 profesionálně (Quadient)",
+        "sc.about-years.b2": "Od 2019 Worldee — dnes Head of Backend",
+        "sc.about-years.b3": "Poslední 2 roky naplno AI: WorkMux a agenti",
+        "sc.about-repos.title": "38 repozitářů",
         "sc.about-repos.l1": "Ironbean",
         "sc.about-repos.l2": "WorkMux",
         "sc.about-repos.l3": "ArmyGame",
-        "sc.about-repos.b1": "Galaxie veřejných projektů na GitHubu",
+        "sc.about-repos.b1": "Galaxie vlastních projektů na GitHubu",
         "sc.about-repos.b2": "Knihovny, nástroje, hry i experimenty",
         "sc.about-repos.b3": "github.com/killov",
-        "sc.about-commits.title": "8 381 commitů",
-        "sc.about-commits.l1": "8 381 commitů",
-        "sc.about-commits.l2": "6 let",
+        "sc.about-commits.title": "8 162 commitů",
+        "sc.about-commits.l1": "8 162 commitů",
+        "sc.about-commits.l2": "od 2020",
         "sc.about-commits.l3": "jeden produkční monolit",
         "sc.about-commits.b1": "Tolik commitů mám v hlavním projektu Worldee",
         "sc.about-commits.b2": "Malé cílené změny, často a pravidelně",
@@ -338,15 +343,15 @@ export const messages: Record<Lang, Dict> = {
         "fsd.off": "FSD vypnuto",
         "fsd.arrived": "Cíl dosažen 🏁",
         "fsd.say.hero": "FSD aktivní. Ahoj, jsem autopilot a provezu tě webem Zdeňka Mazuráka — senior backend vývojáře z Olomouce. Ruce můžeš pustit z volantu.",
-        "fsd.say.about": "Zdeněk programuje od dvanácti let. Přes šest let drží backend travel platformy Worldee a poslední dobou se naplno věnuje AI.",
+        "fsd.say.about": "Zdeněk programuje skoro dvacet let. Ve Worldee vede backend travel platformy a poslední dva roky jede naplno v AI.",
         "fsd.say.stack": "Tohle je jeho stack. Expert na PHP a Nette, silný v C#, TypeScriptu a Reactu — a s AI agenty pracuje denně.",
         "fsd.say.projects": "Teď to nejzajímavější — projekty. Každý si můžeš otevřít jako 3D hologram. Pět ti ukážu a u tří pustím okomentovaný záznam z produkce.",
-        "fsd.say.worldee": "Začneme Worldee — travel platformou, kde Zdeněk přes šest let drží backend. Plánování cest, cestovní deník, letenky i půjčovny aut.",
+        "fsd.say.worldee": "Začneme Worldee — travel platformou, kde Zdeněk od roku 2019 vede backend. Plánování cest, cestovní deník, letenky i půjčovny aut.",
         "fsd.say.workmux": "Pak WorkMux — jeho hlavní projekt. Víc AI agentů naráz, každý s vlastním Docker stackem přímo na tvém stroji. Pustím ti video z nového webu.",
         "fsd.say.drive": "Drive je multiplayer jízda po skutečném Česku přímo v prohlížeči. Tam už ale řídíš ty, ne já.",
         "fsd.say.nowity": "Nowity je jeho realtime framework. Data z Postgresu tečou rovnou do prohlížeče jako živé objekty — bez ručního načítání a obnovování stránky. Stojí na něm i jeho multi-tenant CMS Nowity Space.",
         "fsd.say.overcup": "A nakonec OverCup — online deskovky pro dva. Podívej se na dvě skutečné partie.",
-        "fsd.say.experience": "Kariéra: od roku 2019 Worldee, předtím Quadient a enterprise vývoj v C# a .NET.",
+        "fsd.say.experience": "Kariéra: od roku 2019 Worldee, dnes jako Head of Backend. Předtím vývoj v Quadientu.",
         "fsd.say.education": "Vystudoval informatiku na Univerzitě Palackého v Olomouci, předtím elektrotechniku na SPŠE.",
         "fsd.say.game": "A ještě jedna věc — na webu je schovaná hra. Sluneční soustava s planetami na skutečných pozicích. Nejdřív pošlu raketu na Měsíc.",
         "fsd.say.throw": "A teď pointa hry: chytíš Zemi, natáhneš ji jako prak a hodíš ji do Slunce. Takhle.",
@@ -417,22 +422,25 @@ export const messages: Record<Lang, Dict> = {
         "nav.experience": "Experience",
         "nav.education": "Education",
         "nav.contact": "Contact",
+        "nav.cv": "CV",
 
-        "hero.availability": "Senior backend at Worldee · building WorkMux",
-        "hero.role": "Senior full-stack · Backend · AI tools for developers",
+        "hero.availability": "Head of Backend at Worldee · building WorkMux",
+        "hero.role": "Senior full-stack / backend engineer · PHP · TypeScript · .NET · AI",
         "hero.tagline":
-            "For 6+ years I've owned the backend of the Worldee travel platform (PHP/Nette, C#/.NET, React/MobX). On the side I'm building WorkMux — a cloud AI orchestrator for developers — and Drive, a 3D multiplayer driving game.",
+            "I've been programming for almost 20 years. Since 2019 I've led the backend of the Worldee travel platform (PHP/Nette, C#/.NET, React/MobX) — 8,162 commits, its main backend author. For the last two years I've been all-in on AI, building WorkMux, an AI agent orchestrator for developers.",
         "hero.cta.contact": "Get in touch",
+        "hero.cta.cv": "CV",
+        "hero.cta.pdf": "Download CV (PDF)",
         "hero.cta.github": "GitHub",
 
         "about.title": "About",
         "about.p1":
-            "I've been programming since I was 12 and I build web applications — real-time ones are what I enjoy most. I'm a backend and platform engineer based in Olomouc; for 6+ years I've owned the full vertical of Worldee's production travel monolith — PHP/Nette backend, React/MobX + Next.js frontend and C#/.NET microservices.",
+            "I've been programming for almost 20 years — from my own games and websites to production systems a business runs on. At Worldee I'm Head of Backend: since 2019 I've owned the full vertical of the travel monolith — PHP/Nette backend, React/MobX + Next.js frontend, C#/.NET microservices on ScyllaDB, payments and flights. I'm its main backend author (8,162 commits) and reviewer, and having run the project I think in business terms too: priorities, estimates, business impact.",
         "about.p2":
-            "These days I've moved heavily into AI and I keep pushing past its limits — I build my own AI dev tools (WorkMux, my own Claude Code harness) and open-source (Ironbean, 7⭐). I care about performance, stability and minimal targeted changes, and I always verify what AI ships.",
-        "about.stat.years": "years of experience",
-        "about.stat.repos": "public repositories",
-        "about.stat.commits": "commits over 6 years in the main project",
+            "For the last two years I've been an AI fanatic: I work with agents (Claude Code, MCP) every day and build my own AI orchestrator, WorkMux — 5,500+ commits to my own projects in the last 12 months, more than in the whole decade before. Writing my own DI library, Ironbean, taught me design patterns in depth (IoC, scopes, factories, decorators, testability). I always verify what AI ships.",
+        "about.stat.years": "years of programming",
+        "about.stat.repos": "own repositories",
+        "about.stat.commits": "commits to Worldee production",
         "about.stat.stars": "stars on Ironbean",
 
         "stack.title": "Stack",
@@ -457,13 +465,13 @@ export const messages: Record<Lang, Dict> = {
         "projects.kind.game": "Online game",
         "projects.visit": "Open",
         "projects.workmux.desc":
-            "Every AI agent gets its own stack — a repo copy, containers and Docker Compose services, right on your machine and controlled from any browser or your phone. Claude Code and Codex, diff review like a pull request, Go agent over mTLS, Electron. My main project, more at www.workmux.com.",
+            "Every AI agent gets its own stack — a repo copy, containers and Docker Compose services, right on your machine and controlled from any browser or your phone. Claude Code and Codex, diff review like a pull request, remote agent over mTLS, Electron. My main project, more at www.workmux.com.",
         "projects.armygame.desc":
             "My own browser-based online strategy game — PHP backend with a WebSocket server and game daemon, WebGL map, MySQL. Not released yet.",
         "projects.ironbean.desc":
-            "My own DI library for TS/JS (core/react/react-router/jasmine). 7⭐, 455 commits over 6 years, ported to Dart.",
+            "My own DI library for TS/JS (core/react/react-router/jasmine). 7⭐, 500+ commits since 2020, ~15k npm downloads a year, ported to Dart.",
         "projects.worldee.desc":
-            "Main developer of the production travel monolith (8,381 commits since 2020). PHP/Nette backend, React/MobX admin, C#/.NET FlightService + CarRentalService on ScyllaDB, async translate workflow on Gemini and Stripe payments.",
+            "Main developer of the production travel monolith (8,162 commits since 2020). PHP/Nette backend, React/MobX admin, tour sales on a state machine, Stripe payments, flights and hotels (Kiwi, Skyscanner, RateHawk), C#/.NET FlightService on ScyllaDB and AI on Gemini.",
         "projects.nowity.desc":
             "A realtime framework over PostgreSQL, Ironbean and Next.js. Database changes reach the browser as patches batched per transaction, the browser holds live MobX objects, permissions live inside the queries and writes run optimistically. It powers Nowity Space — a multi-tenant CMS with hosting for Next.js sites.",
         "projects.drive.desc":
@@ -471,19 +479,21 @@ export const messages: Record<Lang, Dict> = {
 
         "experience.title": "Experience",
         "experience.worldee.desc":
-            "Senior backend / full-stack developer. PHP/Nette public and admin APIs, C#/.NET microservices (FlightService, CarRentalService) on ScyllaDB and PostgreSQL, React/MobX/Next.js frontend, async stack (ReactPHP, Redis, SQS), Stripe and Gemini integrations. Migration to PHP 8.4, CI/CD on GitHub Actions.",
+            "Main backend author (43% of all backend commits, 86 of 130 services) and reviewer. Built the mobile REST API from scratch, tour sales on a state machine, Stripe payments, flights and hotels, event-driven queues (RabbitMQ/SQS), PHP 7 → 8.4 upgrades. Last two years: AI in production — Gemini, OpenAI and an MCP server for AI agents.",
         "experience.quadient.desc":
-            "Enterprise software development in C#/.NET.",
+            "Development in a product team of an international software company — first big-company role: processes, code review and teamwork.",
 
         "education.title": "Education",
 
         "contact.title": "Contact",
         "contact.subtitle":
-            "Get in touch — happy to talk about WorkMux, AI dev tools or anything backend.",
+            "Let's talk — backend, AI in software development or WorkMux. You can also download my CV as a PDF.",
         "contact.email.label": "Email",
         "contact.github.label": "GitHub",
         "contact.linkedin.label": "LinkedIn",
         "contact.location.label": "Location",
+        "contact.cv.label": "CV",
+        "contact.cv.web": "Online",
         "contact.location.value": "Olomouc, Czechia",
 
         "common.from": "from",
@@ -566,10 +576,10 @@ export const messages: Record<Lang, Dict> = {
 
         "projects.workmux.l1": "Own stack",
         "projects.workmux.l2": "Docker Compose",
-        "projects.workmux.l3": "Go agent · mTLS",
+        "projects.workmux.l3": "Agent · mTLS",
         "projects.workmux.b1": "Runs many AI agents at once — each with its own Docker Compose stack",
         "projects.workmux.b2": "Review the diff like a pull request, answer the agent from your phone",
-        "projects.workmux.b3": "Electron desktop app, Go agent over mTLS",
+        "projects.workmux.b3": "Electron desktop app, remote agent (TS/Bun) over mTLS",
         "projects.ironbean.l1": "Container",
         "projects.ironbean.l2": "Service",
         "projects.ironbean.l3": "Component",
@@ -655,25 +665,25 @@ export const messages: Record<Lang, Dict> = {
         "sc.about-pilot.l2": "Backend · Full-stack",
         "sc.about-pilot.l3": "Runner",
         "sc.about-pilot.b1": "Backend and platform engineer from Olomouc",
-        "sc.about-pilot.b2": "6+ years on Worldee's backend",
+        "sc.about-pilot.b2": "Head of Backend at Worldee since 2019",
         "sc.about-pilot.b3": "I run after work — endurance helps in code too",
-        "sc.about-years.title": "6+ years",
+        "sc.about-years.title": "Almost 20 years of code",
         "sc.about-years.l1": "Quadient",
         "sc.about-years.l2": "Worldee",
         "sc.about-years.l3": "WorkMux",
-        "sc.about-years.b1": "2018: starting out at Quadient (C#/.NET)",
-        "sc.about-years.b2": "Since 2019 on the backend at Worldee",
-        "sc.about-years.b3": "Today: my own AI tools for developers",
-        "sc.about-repos.title": "~35 repositories",
+        "sc.about-years.b1": "Own games and websites since childhood, professionally since 2018 (Quadient)",
+        "sc.about-years.b2": "Worldee since 2019 — now Head of Backend",
+        "sc.about-years.b3": "Last 2 years all-in on AI: WorkMux and agents",
+        "sc.about-repos.title": "38 repositories",
         "sc.about-repos.l1": "Ironbean",
         "sc.about-repos.l2": "WorkMux",
         "sc.about-repos.l3": "ArmyGame",
-        "sc.about-repos.b1": "A galaxy of public projects on GitHub",
+        "sc.about-repos.b1": "A galaxy of my own projects on GitHub",
         "sc.about-repos.b2": "Libraries, tools, games and experiments",
         "sc.about-repos.b3": "github.com/killov",
-        "sc.about-commits.title": "8,381 commits",
-        "sc.about-commits.l1": "8,381 commits",
-        "sc.about-commits.l2": "6 years",
+        "sc.about-commits.title": "8,162 commits",
+        "sc.about-commits.l1": "8,162 commits",
+        "sc.about-commits.l2": "since 2020",
         "sc.about-commits.l3": "one production monolith",
         "sc.about-commits.b1": "That's my commit count in Worldee, the main project",
         "sc.about-commits.b2": "Small targeted changes, often and steadily",
@@ -712,15 +722,15 @@ export const messages: Record<Lang, Dict> = {
         "fsd.off": "FSD disengaged",
         "fsd.arrived": "Destination reached 🏁",
         "fsd.say.hero": "FSD engaged. Hi, I'm the autopilot and I'll drive you through the site of Zdeněk Mazurák — a senior backend engineer from Olomouc. Hands off the wheel.",
-        "fsd.say.about": "Zdeněk has been programming since he was twelve. For over six years he's owned the backend of the Worldee travel platform, and lately he's all in on AI.",
+        "fsd.say.about": "Zdeněk has been programming for almost twenty years. He leads the backend of the Worldee travel platform, and for the last two years he's been all in on AI.",
         "fsd.say.stack": "This is his stack. Expert in PHP and Nette, strong in C#, TypeScript and React — and he works with AI agents every day.",
         "fsd.say.projects": "Now the best part — projects. Each one opens as a 3D hologram. Let me show you five, and for three I'll play a narrated recording from production.",
-        "fsd.say.worldee": "Let's start with Worldee — the travel platform where Zdeněk has owned the backend for over six years. Trip planning, a travel diary, flights and car rentals.",
+        "fsd.say.worldee": "Let's start with Worldee — the travel platform where Zdeněk has led the backend since 2019. Trip planning, a travel diary, flights and car rentals.",
         "fsd.say.workmux": "Next, WorkMux — his main project. Many AI agents at once, each with its own Docker stack right on your machine. Here's the video from the new site.",
         "fsd.say.drive": "Drive is multiplayer driving across the real Czech Republic, right in the browser. There, you drive — not me.",
         "fsd.say.nowity": "Nowity is his realtime framework. Data from Postgres flows straight into the browser as live objects — no manual fetching, no page reloads. His multi-tenant CMS, Nowity Space, runs on it too.",
         "fsd.say.overcup": "And finally OverCup — online board games for two. Here are two real matches.",
-        "fsd.say.experience": "Career: Worldee since 2019, before that Quadient and enterprise development in C# and .NET.",
+        "fsd.say.experience": "Career: Worldee since 2019, today as Head of Backend. Before that, development at Quadient.",
         "fsd.say.education": "He studied computer science at Palacký University Olomouc, and electrical engineering before that.",
         "fsd.say.game": "One more thing — there's a hidden game on this site. The solar system with planets at their real positions. First, a rocket to the Moon.",
         "fsd.say.throw": "And now the point of the game: grab the Earth, pull it back like a slingshot and fling it into the Sun. Like this.",

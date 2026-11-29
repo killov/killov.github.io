@@ -113,9 +113,9 @@ export const profile: ProfileLinks = {
 export const about: AboutCopy = {
     paragraphKeys: ["about.p1", "about.p2"],
     stats: [
-        {id: "years", value: "6+", labelKey: "about.stat.years"},
-        {id: "repos", value: "~35", labelKey: "about.stat.repos"},
-        {id: "commits", value: "8 381", labelKey: "about.stat.commits"},
+        {id: "years", value: "~20", labelKey: "about.stat.years"},
+        {id: "repos", value: "38", labelKey: "about.stat.repos"},
+        {id: "commits", value: "8 162", labelKey: "about.stat.commits"},
         {id: "stars", value: "7⭐", labelKey: "about.stat.stars"},
     ],
 };
@@ -171,7 +171,7 @@ export const projects: Project[] = [
         title: "WorkMux",
         kind: "ai",
         descKey: "projects.workmux.desc",
-        tags: ["TypeScript", "Go", "Docker", "Electron"],
+        tags: ["TypeScript", "Next.js", "Docker", "Electron", "MCP"],
         href: "https://www.workmux.com",
         demos: [
             {
@@ -310,7 +310,7 @@ export const experience: ExperienceEntry[] = [
         to: null,
         logoSrc: "/worldee_com_logo.jpg",
         logoAlt: "Worldee",
-        title: "Senior Backend Developer",
+        title: "Head of Backend Development",
         company: "Worldee.com",
         descKey: "experience.worldee.desc",
         placeId: "worldee",

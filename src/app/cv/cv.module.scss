@@ -1,0 +1,626 @@
+// Životopis — na obrazovce „papír“ nad tmavým pozadím webu, v tisku/PDF čisté A4.
+
+$ink: #0d1b2e;
+$ink-dim: #3a4a60;
+$ink-muted: #6b7a90;
+$accent: #0a84c6;
+$accent-2: #2f6bff;
+$rule: #dbe4ef;
+$chip: #eef4fb;
+$sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+$mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+$mobile: 760px;
+
+.page {
+    min-height: 100vh;
+    padding: 0 16px 48px;
+    color: $ink;
+    background:
+        radial-gradient(ellipse 80% 60% at 70% 0%, rgba(47, 107, 255, 0.22), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 0% 100%, rgba(56, 214, 255, 0.1), transparent 60%),
+        linear-gradient(180deg, #050b18 0%, #02050c 100%);
+    background-attachment: fixed;
+}
+
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background: linear-gradient(180deg, rgba(5, 11, 24, 0.96) 70%, rgba(5, 11, 24, 0));
+
+    // na mobilu má lišta dva řádky — nepřilepovat, ať nežere obrazovku
+    @media (max-width: $mobile) {
+        position: static;
+    }
+}
+
+.toolbarRight {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.back,
+.lang {
+    font-family: $mono;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    color: #cfe6ff;
+    padding: 8px 4px;
+
+    &:hover {
+        color: #38d6ff;
+    }
+}
+
+.btnPrimary,
+.btnGhost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    font-family: $mono;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.btnPrimary {
+    color: #02101f !important;
+    background: linear-gradient(120deg, #38d6ff, #58a6ff);
+
+    &:hover {
+        background: linear-gradient(120deg, #7ee6ff, #8cc4ff);
+    }
+}
+
+.btnGhost {
+    color: #e6f1ff !important;
+    background: rgba(56, 214, 255, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(56, 214, 255, 0.6);
+
+    &:hover {
+        background: rgba(56, 214, 255, 0.22);
+    }
+}
+
+.paper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 48px 28px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(88, 166, 255, 0.25);
+    font-family: $sans;
+    font-size: 14px;
+    line-height: 1.55;
+
+    a {
+        color: $accent;
+    }
+
+    @media (max-width: $mobile) {
+        padding: 26px 20px 20px;
+    }
+}
+
+.head {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 3px solid $ink;
+
+    @media (max-width: $mobile) {
+        gap: 16px;
+        align-items: flex-start;
+    }
+}
+
+.photo {
+    width: 112px;
+    height: 142px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex: none;
+
+    @media (max-width: $mobile) {
+        width: 76px;
+        height: 96px;
+    }
+}
+
+.headText {
+    min-width: 0;
+}
+
+.name {
+    margin: 0;
+    font-size: 2.15rem;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+
+    @media (max-width: $mobile) {
+        font-size: 1.6rem;
+    }
+}
+
+.degree {
+    font-weight: 500;
+    color: $ink-muted;
+    font-size: 0.6em;
+    vertical-align: 0.35em;
+}
+
+.headline {
+    margin: 6px 0 2px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: $accent-2;
+}
+
+.subline {
+    margin: 0 0 10px;
+    color: $ink-dim;
+}
+
+.contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.86rem;
+    color: $ink-dim;
+}
+
+.h2 {
+    margin: 22px 0 10px;
+    font-family: $mono;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $accent;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    &::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: $rule;
+    }
+}
+
+.summary p {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+    color: $ink;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 10px 12px;
+        background: $chip;
+        border-left: 3px solid $accent;
+        border-radius: 3px;
+    }
+
+    strong {
+        display: block;
+        font-size: 1.35rem;
+        line-height: 1.2;
+        font-weight: 800;
+        color: $ink;
+    }
+
+    span {
+        font-size: 0.78rem;
+        color: $ink-dim;
+        line-height: 1.3;
+        display: block;
+    }
+
+    @media (max-width: $mobile) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 0 34px;
+
+    @media (max-width: $mobile) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.job {
+    margin-bottom: 18px;
+}
+
+.jobHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.jobTitle {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 750;
+}
+
+.period {
+    flex: none;
+    font-family: $mono;
+    font-size: 0.78rem;
+    color: $ink-muted;
+    white-space: nowrap;
+}
+
+.company {
+    font-weight: 600;
+    color: $accent-2;
+    margin-bottom: 4px;
+
+    a {
+        color: inherit;
+    }
+}
+
+.where {
+    font-weight: 400;
+    color: $ink-muted;
+}
+
+.jobIntro {
+    margin: 2px 0 6px;
+    color: $ink-dim;
+}
+
+.group {
+    margin-top: 6px;
+}
+
+.groupTitle {
+    margin: 0 0 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: $ink;
+}
+
+.bullets {
+    margin: 0;
+    padding-left: 18px;
+
+    li {
+        margin: 2px 0;
+        padding-left: 2px;
+
+        &::marker {
+            color: $accent;
+        }
+    }
+
+    strong {
+        font-weight: 650;
+    }
+}
+
+// technologie u role (v tisku skryté)
+.jobTech {
+    min-width: 0;
+}
+
+.jobStack {
+    margin: 6px 0 0;
+    font-family: $mono;
+    font-size: 0.72rem;
+    color: $ink-muted;
+}
+
+.project {
+    margin-bottom: 12px;
+}
+
+.projectName {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 750;
+
+    a {
+        color: $ink;
+        text-decoration: underline;
+        text-decoration-color: $rule;
+        text-underline-offset: 3px;
+    }
+}
+
+.projectRole {
+    font-weight: 500;
+    color: $ink-dim;
+}
+
+.projectDesc {
+    margin: 2px 0 0;
+    color: $ink-dim;
+}
+
+.side {
+    @media (max-width: $mobile) {
+        margin-top: 8px;
+    }
+}
+
+.skillGroup {
+    margin-bottom: 10px;
+}
+
+.skillTitle {
+    margin: 0 0 4px;
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 2px 7px;
+        font-size: 0.76rem;
+        background: $chip;
+        border-radius: 3px;
+        color: $ink;
+    }
+}
+
+.sideList {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 0.86rem;
+    color: $ink-dim;
+
+    li {
+        margin: 3px 0;
+
+        &::marker {
+            color: $accent;
+        }
+    }
+
+    strong {
+        color: $ink;
+    }
+}
+
+.sideText {
+    margin: 0;
+    font-size: 0.86rem;
+    color: $ink-dim;
+}
+
+.edu {
+    margin-bottom: 10px;
+}
+
+.eduSchool {
+    font-size: 0.84rem;
+    color: $ink-dim;
+}
+
+.foot {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px solid $rule;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.74rem;
+    color: $ink-muted;
+}
+
+.pdfNote {
+    max-width: 960px;
+    margin: 14px auto 0;
+    text-align: center;
+    font-family: $mono;
+    font-size: 0.75rem;
+
+    a {
+        color: #9fc8ff;
+    }
+}
+
+// === tisk / PDF (A4) ===
+@page {
+    size: A4;
+    margin: 9mm 12mm 9mm;
+}
+
+@media print {
+    .page {
+        padding: 0;
+        background: #fff;
+        min-height: 0;
+    }
+
+    .toolbar,
+    .pdfNote {
+        display: none;
+    }
+
+    .paper {
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+        font-size: 8.9pt;
+        line-height: 1.4;
+    }
+
+    .head {
+        padding-bottom: 10px;
+    }
+
+    .photo {
+        width: 78px;
+        height: 99px;
+    }
+
+    .name {
+        font-size: 21pt;
+    }
+
+    .headline {
+        margin-top: 3px;
+    }
+
+    .subline {
+        margin-bottom: 6px;
+    }
+
+    .h2 {
+        margin: 11px 0 6px;
+        break-after: avoid;
+    }
+
+    .summary p {
+        font-size: 9.2pt;
+        margin-bottom: 5px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 8px;
+        gap: 8px;
+
+        li {
+            padding: 5px 8px;
+        }
+
+        strong {
+            font-size: 12pt;
+        }
+
+        span {
+            font-size: 7.6pt;
+        }
+    }
+
+    .cols {
+        grid-template-columns: minmax(0, 1fr) 178px;
+        gap: 0 20px;
+    }
+
+    .job {
+        margin-bottom: 10px;
+    }
+
+    .group {
+        margin-top: 4px;
+    }
+
+    .bullets li {
+        margin: 1px 0;
+    }
+
+    .jobStack {
+        margin-top: 4px;
+        font-size: 7pt;
+    }
+
+    .project {
+        margin-bottom: 8px;
+    }
+
+    // technologie u role opakují sekci Dovednosti — v PDF šetříme místo
+    .jobTech {
+        display: none;
+    }
+
+    // v tisku dovednosti jako řádek textu místo čipů — šetří místo
+    .chips {
+        display: block;
+
+        li {
+            display: inline;
+            padding: 0;
+            background: none;
+            font-size: 8.4pt;
+            color: $ink-dim;
+
+            &:not(:last-child)::after {
+                content: " · ";
+                color: $ink-muted;
+            }
+        }
+    }
+
+    .skillGroup {
+        margin-bottom: 6px;
+    }
+
+    .skillTitle {
+        margin-bottom: 1px;
+        font-size: 8.6pt;
+    }
+
+    .sideList,
+    .sideText {
+        font-size: 8.4pt;
+    }
+
+    .jobHead,
+    .project,
+    .skillGroup,
+    .edu,
+    .bullets li {
+        break-inside: avoid;
+    }
+
+    .groupTitle {
+        break-after: avoid;
+    }
+
+    .paper a {
+        color: $accent;
+        text-decoration: none;
+    }
+
+    .foot {
+        margin-top: 8px;
+    }
+}

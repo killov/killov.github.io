@@ -33,10 +33,10 @@ const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
   <g font-family="DejaVu Sans, Liberation Sans, sans-serif">
     <text x="80" y="120" fill="#38d6ff" font-size="26" font-family="DejaVu Sans Mono, monospace" letter-spacing="2">◢ KILLOV.OS</text>
     <text x="80" y="230" fill="#e8f1ff" font-size="72" font-weight="700">Zdeněk Mazurák</text>
-    <text x="80" y="300" fill="#bfe6ff" font-size="34">Senior backend · full-stack</text>
-    <text x="80" y="350" fill="#bfe6ff" font-size="34">Worldee · WorkMux · AI dev tools</text>
-    <text x="80" y="450" fill="#8aa0b8" font-size="26" font-family="DejaVu Sans Mono, monospace">PHP/Nette · C#/.NET · React · Next.js · Three.js</text>
-    <text x="80" y="550" fill="#38d6ff" font-size="28" font-family="DejaVu Sans Mono, monospace">killov.github.io</text>
+    <text x="80" y="300" fill="#bfe6ff" font-size="34">Senior backend / full-stack engineer</text>
+    <text x="80" y="350" fill="#bfe6ff" font-size="34">Head of Backend @ Worldee · AI-native</text>
+    <text x="80" y="450" fill="#8aa0b8" font-size="26" font-family="DejaVu Sans Mono, monospace">PHP/Nette · C#/.NET · TypeScript · React · AI agents</text>
+    <text x="80" y="550" fill="#38d6ff" font-size="28" font-family="DejaVu Sans Mono, monospace">killov.github.io · CV (PDF)</text>
   </g>
 </svg>`;
 

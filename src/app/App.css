@@ -34,3 +34,10 @@ button {
 .root {
     min-height: 100vh;
 }
+/* tisk (CV → PDF): světlé plátno, i když web jinak hlásí color-scheme: dark */
+@media print {
+    :root {
+        color-scheme: light;
+        background: #fff;
+    }
+}

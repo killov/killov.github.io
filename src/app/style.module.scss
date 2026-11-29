@@ -1045,6 +1045,19 @@ $mobile: 800px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
 
+    // životopis (PDF + online) vždy přes celou šířku, odkazy vedle sebe
+    [data-contact="cv"] {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 18px;
+
+        > :first-child {
+            flex-basis: 100%;
+        }
+    }
+
     // úzký displej: e-mail a lokalita přes celou šířku, ať se adresa neláme
     @media (max-width: 480px) {
         [data-contact="email"],

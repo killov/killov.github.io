@@ -1,58 +1,54 @@
 # Bc. Zdeněk Mazurák
 
-> Senior backend · full-stack vývojář z Olomouce. Backend travel platformy Worldee, vlastní AI nástroj pro vývojáře WorkMux a 3D multiplayer hra Drive.
+> Senior full-stack / backend engineer (PHP · TypeScript · C#/.NET · AI-native) from Olomouc, Czechia. Programming for almost 20 years; Head of Backend Development at the travel platform Worldee since 2019; author of the AI agent orchestrator WorkMux and the DI library Ironbean.
 
-Portfolio a profesionální profil Zdeňka Mazuráka (GitHub: `killov`).
-Česká verze: https://killov.github.io/ · English: https://killov.github.io/en/
+Portfolio and professional profile of Zdeněk Mazurák (GitHub: `killov`).
+Czech: https://killov.github.io/ · English: https://killov.github.io/en/
 
-## About
+## CV
 
-Programuju od 12 let a stavím webové aplikace — nejvíc mě baví realtime aplikace.
-Teď jsem hodně přesedlal na AI a snažím se překonávat její limity.
+- CV (English, HTML): https://killov.github.io/en/cv/
+- CV (English, PDF): https://killov.github.io/cv/Zdenek-Mazurak-CV.pdf
+- Životopis (česky, HTML): https://killov.github.io/cv/
+- Životopis (česky, PDF): https://killov.github.io/cv/Zdenek-Mazurak-CV-cs.pdf
 
-Přes 6 let držím celou vertikálu produkčního travel monolitu Worldee — PHP/Nette
-backend, React/MobX + Next.js frontend, C#/.NET mikroservices.
+## Summary
 
-Vedle toho stavím WorkMux (AI agenti, každý s vlastním Docker Compose stackem) a hru Drive
-(multiplayer 3D jízda po skutečném Česku v prohlížeči).
+- Almost 20 years of programming — own browser games and websites long before GitHub (oldest repo history 2015), professionally since 2018.
+- Worldee.com (2019 – present), Head of Backend Development: #1 backend contributor of the production monolith — 8,162 commits, 700+ pull requests, 43 % of all backend commits, 86 of 130 backend services, 562 of 946 DB migrations; main backend reviewer.
+- Built at Worldee: REST API for the mobile app from scratch, tour sales & ordering on a state machine, Stripe payments (links, webhooks, deposits, QR), flight/hotel/car-rental integrations (Kiwi, Skyscanner, TravelFusion, RateHawk, DiscoverCars), in-app subscriptions, Firebase push, chat, Public API, event-driven Pub/Sub over RabbitMQ + AWS SQS, PHP 7 → 8.4 upgrades, PHPStan, Docker dev env; since 2024 LLM features (OpenAI, Gemini), an OAuth2 MCP server and AI agent for trips, contributions to the C#/.NET FlightService.
+- Business thinking from running the project: priorities, estimates, trade-offs with product and management.
+- Quadient (2018 – 2020), Software Developer in an international product team.
+- Last two years all-in on AI-native development (Claude Code, MCP, parallel agents): 5,500+ commits to own projects in the last 12 months; agentic workflow ~doubled throughput at Worldee (~98 → ~185 commits/month).
+- Deep knowledge of design patterns from building the IoC container Ironbean (scopes, factories, proxies, plugins, testing container).
+- Education: Bc. Computer Science, Palacký University Olomouc (2015 – 2019); electrical engineering, VOŠ a SPŠE Olomouc (2011 – 2015).
+- Languages: Czech (native), English (professional, technical).
 
 ## Contact
 
 - Email: z.mazurak35@gmail.com
 - GitHub: https://github.com/killov
 - LinkedIn: https://www.linkedin.com/in/zden%C4%9Bk-mazur%C3%A1k-582972162/
-- Location: Olomouc, Czechia
+- Location: Olomouc, Czechia (remote)
 
-## Stack (expert)
+## Stack
 
-PHP 8.4, Nette, Latte, PHPStan, TypeScript, Node.js.
+- Expert: PHP 8.4, Nette, Latte, PHPStan, TypeScript, Node.js
+- Strong: React, Next.js, MobX, C#/.NET, Flutter/Dart, MySQL, PostgreSQL, ScyllaDB, Redis, RabbitMQ, SQS, Docker, Kubernetes/Helm, Terraform, AWS, GitHub Actions, Playwright
+- AI: Claude Code, AI agents, MCP servers (incl. OAuth), OpenAI & Gemini APIs
 
-## Stack (strong)
+## Projects
 
-React, MobX, Next.js, SCSS/Less, Dart/Flutter, C#/.NET, Java,
-Docker, AWS (S3/SQS/IAM), GitHub Actions, Playwright, MySQL,
-PostgreSQL, Redis, ScyllaDB, Prisma, Claude Code, MCP servery, Gemini, WorkMux.
-
-## Projects (live)
-
-- [WorkMux](https://www.workmux.com) — každý AI agent (Claude Code, Codex) má vlastní stack: kopii repa, kontejnery a Docker Compose služby na vlastním stroji, ovládané z prohlížeče i mobilu; review diffů jako pull request, Go agent přes mTLS, Electron
-- [Drive](https://drive.in.workmux.com/) — multiplayer 3D jízda v prohlížeči po Česku z OpenStreetMap a reálného terénu, živé město s MHD
-- [Worldee](https://www.worldee.com) — produkční travel platforma, hlavní backend vývojář (8 381 commitů od 2020)
-- [Ironbean](https://www.npmjs.com/package/ironbean) — DI knihovna pro TS/JS na npm, 7⭐, 455 commitů za 6 let
-
-## Projects (not released yet)
-
-- Nowity — realtime framework nad PostgreSQL, Ironbeanem a Next.js: změny z DB jako patche po transakcích do živých MobX objektů, oprávnění v dotazech, optimistické zápisy; staví na něm multi-tenant CMS Nowity Space (soukromé repo)
-- [OverCup](https://www.overcup.net/) — realtime portál pro 2 hráče s 32 hrami (šachy, Go, reversi, Uno…); Next.js 15, socket.io, Redis, MySQL, Elo žebříček
-- ArmyGame — online strategická hra v prohlížeči (PHP, WebSocket, WebGL)
-
-## Experience
-
-- Worldee.com — Senior Backend Developer, 2019 – dosud
-- Quadient — Software Developer (C#/.NET), 2018 – 2020
+- [WorkMux](https://www.workmux.com) — AI agent orchestrator for developers: every agent (Claude Code, Codex) gets its own isolated Docker Compose stack, web terminal and PR-style diff review, on your own machine, controlled from browser or phone; remote agent over mTLS, multi-tenant cloud, OAuth MCP API, Electron. 3,600+ commits in 6.5 months.
+- [Ironbean](https://github.com/killov/ironbean) — open-source DI/IoC container for TypeScript (npm), 6-package monorepo, 26 releases, ~15k npm downloads/year, 7⭐; used in Worldee production.
+- Nowity / Nowity Space — realtime data framework over PostgreSQL logical replication + MobX; multi-tenant CMS and Next.js hosting on top.
+- SecondBrain — Notion-style knowledge base with its own OAuth 2.1 server and a 74-tool MCP server.
+- [Drive](https://drive.in.workmux.com/) — multiplayer 3D driving across the whole Czech Republic from OpenStreetMap (~5M buildings).
+- [OverCup](https://www.overcup.net/) — realtime portal with 35 two-player games, Elo ratings and tournaments.
+- PHP open source — Sign in with Apple for PHP (~52k Packagist downloads), PHPStan banned-double-equals extension (~48k downloads).
 
 ## Optional
 
 - llms.txt: https://killov.github.io/llms.txt
 - sitemap: https://killov.github.io/sitemap.xml
-- JSON-LD: embedded in HTML, schema.org/ProfilePage + Person
+- JSON-LD: embedded in HTML — schema.org Person, ProfilePage, BreadcrumbList

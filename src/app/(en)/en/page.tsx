@@ -1,5 +1,11 @@
 import App from "../../App";
+import {HomeHead} from "../../seo";
 
 export default function Home() {
-    return <App lang="en"/>;
+    return (
+        <>
+            <HomeHead lang="en"/>
+            <App lang="en"/>
+        </>
+    );
 }

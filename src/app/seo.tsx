@@ -3,6 +3,9 @@ import type {Metadata, Viewport} from "next";
 import photo from "./zdenek.jpg";
 import {LANG_PATH, Lang} from "./i18n";
 import {experience, profile, projects} from "./data/profile";
+import {CV_PATH, CV_PDF} from "./cvLinks";
+
+export {CV_PATH, CV_PDF};
 
 /*
  * SEO pro obě jazykové verze: / (cs) a /en/ (en) jsou dvě staticky
@@ -15,26 +18,51 @@ const OG_IMAGE = "/og.png";
 const PHOTO_URL = `${SITE_URL}${photo.src}`;
 const PERSON_ID = `${SITE_URL}/#person`;
 
-const copy: Record<Lang, {title: string; description: string; locale: string; jobTitle: string}> = {
+type Copy = {title: string; description: string; locale: string; jobTitle: string};
+
+const copy: Record<Lang, Copy> = {
     cs: {
-        title: "Zdeněk Mazurák — Senior backend vývojář · WorkMux, AI nástroje pro vývojáře",
+        title: "Zdeněk Mazurák · Senior backend / full-stack vývojář (PHP, .NET, AI)",
         description:
-            "Senior backend a full-stack vývojář z Olomouce. 6+ let drží backend Worldee (PHP/Nette, C#/.NET, React). Staví WorkMux — AI orchestrátor pro vývojáře — a 3D multiplayer hru Drive.",
+            "Senior backend a full-stack vývojář z Olomouce, programuje skoro 20 let. Head of Backend ve Worldee (PHP, C#/.NET, React), AI-native vývoj a WorkMux.",
         locale: "cs_CZ",
-        jobTitle: "Senior backend vývojář",
+        jobTitle: "Senior full-stack / backend vývojář",
     },
     en: {
-        title: "Zdeněk Mazurák — Senior backend engineer · WorkMux, AI dev tools",
+        title: "Zdeněk Mazurák · Senior Backend / Full-stack Engineer (PHP, .NET, AI)",
         description:
-            "Senior backend & full-stack engineer from Olomouc, Czechia. 6+ years on the Worldee backend (PHP/Nette, C#/.NET, React). Building WorkMux, an AI orchestrator for developers, and Drive, a 3D multiplayer game.",
+            "Senior backend & full-stack engineer from Czechia, coding for almost 20 years. Head of Backend at Worldee (PHP, C#/.NET, React), AI-native, builds WorkMux.",
         locale: "en_US",
-        jobTitle: "Senior Backend Engineer",
+        jobTitle: "Senior Full-stack / Backend Engineer",
     },
 };
 
-export function buildMetadata(lang: Lang): Metadata {
-    const c = copy[lang];
+const cvCopy: Record<Lang, Pick<Copy, "title" | "description">> = {
+    cs: {
+        title: "Životopis — Zdeněk Mazurák, senior backend / full-stack vývojář",
+        description:
+            "Životopis Zdeňka Mazuráka: Head of Backend ve Worldee, Quadient, skoro 20 let programování. PHP, C#/.NET, React, platby, letenky, AI agenti. PDF ke stažení.",
+    },
+    en: {
+        title: "CV — Zdeněk Mazurák, Senior Backend / Full-stack Engineer",
+        description:
+            "CV of Zdeněk Mazurák: Head of Backend at Worldee, Quadient, almost 20 years of coding. PHP, C#/.NET, React, payments, flights, AI agents. Download as PDF.",
+    },
+};
+
+export type PageKind = "home" | "cv";
+
+
+const pathOf = (page: PageKind, lang: Lang) => (page === "cv" ? CV_PATH[lang] : LANG_PATH[lang]);
+
+function pageCopy(page: PageKind, lang: Lang) {
+    return page === "cv" ? cvCopy[lang] : copy[lang];
+}
+
+export function buildMetadata(lang: Lang, page: PageKind = "home"): Metadata {
+    const c = {...copy[lang], ...pageCopy(page, lang)};
     const other: Lang = lang === "cs" ? "en" : "cs";
+    const path = pathOf(page, lang);
     return {
         metadataBase: new URL(SITE_URL),
         title: {
@@ -47,22 +75,28 @@ export function buildMetadata(lang: Lang): Metadata {
         creator: "Zdeněk Mazurák",
         keywords: [
             "Zdeněk Mazurák",
+            "Zdenek Mazurak",
             "killov",
+            "životopis",
+            "CV",
+            "resume",
             "senior backend developer",
-            "full-stack developer",
-            "PHP",
+            "senior full-stack developer",
+            "PHP developer",
             "Nette",
-            "C#",
-            ".NET",
-            "React",
+            "C# .NET developer",
+            "React TypeScript",
             "Next.js",
-            "TypeScript",
-            "AI tools for developers",
+            "AI-assisted development",
+            "Claude Code",
+            "AI agents",
             "WorkMux",
-            "Drive",
             "Worldee",
             "Ironbean",
+            "design patterns",
+            "dependency injection",
             "Olomouc",
+            "remote",
         ],
         robots: {
             index: true,
@@ -76,11 +110,11 @@ export function buildMetadata(lang: Lang): Metadata {
             },
         },
         alternates: {
-            canonical: LANG_PATH[lang],
+            canonical: path,
             languages: {
-                cs: LANG_PATH.cs,
-                en: LANG_PATH.en,
-                "x-default": LANG_PATH.cs,
+                cs: pathOf(page, "cs"),
+                en: pathOf(page, "en"),
+                "x-default": pathOf(page, "cs"),
             },
         },
         openGraph: {
@@ -88,7 +122,7 @@ export function buildMetadata(lang: Lang): Metadata {
             siteName: "Zdeněk Mazurák",
             title: c.title,
             description: c.description,
-            url: LANG_PATH[lang],
+            url: path,
             locale: c.locale,
             alternateLocale: [copy[other].locale],
             firstName: "Zdeněk",
@@ -117,78 +151,118 @@ export const viewport: Viewport = {
     initialScale: 1,
 };
 
+
 /**
- * JSON-LD — ProfilePage s Person a projekty, které běží v produkci.
+ * JSON-LD — Person (na každé stránce), ProfilePage (úvod i CV) a projekty.
  * Google ho používá pro profilové stránky, AI agenti (WebFetch, crawlery…)
  * z něj čtou strukturovaný profil.
  *
  * @see https://developers.google.com/search/docs/appearance/structured-data/profile-page
  */
-function jsonLd(lang: Lang) {
+function personLd(lang: Lang) {
     const c = copy[lang];
-    const pageUrl = `${SITE_URL}${LANG_PATH[lang]}`;
     const current = experience.find((e) => e.to === null);
+    return [
+        {
+            "@type": "WebSite",
+            "@id": `${SITE_URL}/#website`,
+            url: `${SITE_URL}/`,
+            name: "Zdeněk Mazurák",
+            inLanguage: ["cs", "en"],
+            publisher: {"@id": PERSON_ID},
+        },
+        {
+            "@type": "Person",
+            "@id": PERSON_ID,
+            name: "Zdeněk Mazurák",
+            givenName: "Zdeněk",
+            familyName: "Mazurák",
+            honorificPrefix: "Bc.",
+            alternateName: "killov",
+            url: `${SITE_URL}/`,
+            image: PHOTO_URL,
+            jobTitle: c.jobTitle,
+            description: c.description,
+            email: `mailto:${profile.emails[0]}`,
+            address: {
+                "@type": "PostalAddress",
+                addressLocality: "Olomouc",
+                addressRegion: "Olomoucký kraj",
+                addressCountry: "CZ",
+            },
+            worksFor: current && {
+                "@type": "Organization",
+                name: current.company,
+                url: "https://www.worldee.com",
+            },
+            hasOccupation: {
+                "@type": "Occupation",
+                name: c.jobTitle,
+                occupationLocation: {"@type": "Country", name: "Czech Republic"},
+                skills: SKILLS.join(", "),
+            },
+            alumniOf: [
+                {"@type": "CollegeOrUniversity", name: "Univerzita Palackého v Olomouci", sameAs: "https://www.upol.cz"},
+                {"@type": "EducationalOrganization", name: "VOŠ a SPŠE Olomouc", sameAs: "https://www.spseol.cz"},
+            ],
+            hasCredential: {
+                "@type": "EducationalOccupationalCredential",
+                credentialCategory: "degree",
+                name: "Bachelor of Science (Bc.) in Computer Science",
+                recognizedBy: {"@type": "CollegeOrUniversity", name: "Univerzita Palackého v Olomouci"},
+            },
+            knowsLanguage: [
+                {"@type": "Language", name: "Czech", alternateName: "cs"},
+                {"@type": "Language", name: "English", alternateName: "en"},
+            ],
+            knowsAbout: SKILLS,
+            sameAs: [profile.github, profile.linkedin, "https://www.npmjs.com/~killov"],
+            subjectOf: [
+                {"@type": "DigitalDocument", name: "Zdeněk Mazurák — CV (English, PDF)", url: `${SITE_URL}${CV_PDF.en}`, encodingFormat: "application/pdf", inLanguage: "en"},
+                {"@type": "DigitalDocument", name: "Zdeněk Mazurák — životopis (česky, PDF)", url: `${SITE_URL}${CV_PDF.cs}`, encodingFormat: "application/pdf", inLanguage: "cs"},
+            ],
+        },
+    ];
+}
+
+const SKILLS = [
+    "PHP", "Nette Framework", "C#", ".NET", "TypeScript", "JavaScript", "Node.js",
+    "React", "MobX", "Next.js", "Flutter", "Three.js",
+    "Software architecture", "Design patterns", "Dependency injection", "Microservices", "Event-driven architecture",
+    "Docker", "Kubernetes", "AWS", "GitHub Actions", "CI/CD",
+    "MySQL", "PostgreSQL", "Redis", "ScyllaDB",
+    "Payments (Stripe)", "Travel tech",
+    "AI-assisted software development", "Claude Code", "AI agents", "Model Context Protocol (MCP)", "LLM integration",
+    "Code review", "Technical leadership",
+];
+
+function profilePageLd(lang: Lang, page: PageKind) {
+    const c = {...copy[lang], ...pageCopy(page, lang)};
+    const pageUrl = `${SITE_URL}${pathOf(page, lang)}`;
+    return {
+        "@type": "ProfilePage",
+        "@id": `${pageUrl}#page`,
+        url: pageUrl,
+        name: c.title,
+        description: c.description,
+        inLanguage: lang,
+        dateModified: SITE_UPDATED,
+        isPartOf: {"@id": `${SITE_URL}/#website`},
+        mainEntity: {"@id": PERSON_ID},
+        about: {"@id": PERSON_ID},
+        primaryImageOfPage: `${SITE_URL}${OG_IMAGE}`,
+    };
+}
+
+/** datum poslední větší změny obsahu (sitemap, dateModified) */
+export const SITE_UPDATED = "2026-11-29";
+
+function homeJsonLd(lang: Lang) {
     const live = projects.filter((p) => p.href && p.kind !== "work");
     return {
         "@context": "https://schema.org",
         "@graph": [
-            {
-                "@type": "WebSite",
-                "@id": `${SITE_URL}/#website`,
-                url: `${SITE_URL}/`,
-                name: "Zdeněk Mazurák",
-                inLanguage: ["cs", "en"],
-                publisher: {"@id": PERSON_ID},
-            },
-            {
-                "@type": "ProfilePage",
-                "@id": `${pageUrl}#page`,
-                url: pageUrl,
-                name: c.title,
-                description: c.description,
-                inLanguage: lang,
-                isPartOf: {"@id": `${SITE_URL}/#website`},
-                mainEntity: {"@id": PERSON_ID},
-                primaryImageOfPage: `${SITE_URL}${OG_IMAGE}`,
-            },
-            {
-                "@type": "Person",
-                "@id": PERSON_ID,
-                name: "Zdeněk Mazurák",
-                givenName: "Zdeněk",
-                familyName: "Mazurák",
-                honorificPrefix: "Bc.",
-                alternateName: "killov",
-                url: `${SITE_URL}/`,
-                image: PHOTO_URL,
-                jobTitle: c.jobTitle,
-                description: c.description,
-                email: `mailto:${profile.emails[0]}`,
-                address: {
-                    "@type": "PostalAddress",
-                    addressLocality: "Olomouc",
-                    addressCountry: "CZ",
-                },
-                worksFor: current && {
-                    "@type": "Organization",
-                    name: current.company,
-                    url: "https://www.worldee.com",
-                },
-                alumniOf: [
-                    {"@type": "CollegeOrUniversity", name: "Univerzita Palackého v Olomouci", sameAs: "https://www.upol.cz"},
-                    {"@type": "EducationalOrganization", name: "VOŠ a SPŠE Olomouc"},
-                ],
-                knowsLanguage: ["cs", "en"],
-                knowsAbout: [
-                    "PHP", "Nette Framework", "C#", ".NET", "TypeScript", "Node.js",
-                    "React", "MobX", "Next.js", "Three.js",
-                    "Docker", "AWS", "GitHub Actions",
-                    "MySQL", "PostgreSQL", "Redis", "ScyllaDB",
-                    "Claude Code", "MCP servers", "AI tools for developers",
-                    "Backend engineering", "Software architecture",
-                ],
-                sameAs: [profile.github, profile.linkedin],
-            },
+            profilePageLd(lang, "home"),
             ...live.map((p) => ({
                 "@type": p.kind === "game" ? "VideoGame" : p.kind === "oss" ? "SoftwareSourceCode" : "WebApplication",
                 name: p.title,
@@ -204,6 +278,37 @@ function jsonLd(lang: Lang) {
     };
 }
 
+export function cvJsonLd(lang: Lang) {
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            profilePageLd(lang, "cv"),
+            {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    {"@type": "ListItem", position: 1, name: "Zdeněk Mazurák", item: `${SITE_URL}${LANG_PATH[lang]}`},
+                    {"@type": "ListItem", position: 2, name: lang === "cs" ? "Životopis" : "CV", item: `${SITE_URL}${CV_PATH[lang]}`},
+                ],
+            },
+        ],
+    };
+}
+
+export function JsonLd({id, data}: {id: string; data: object}) {
+    return <script id={id} type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(data)}}/>;
+}
+
+/** úvodní 3D stránka: preload textury Země + ProfilePage s projekty */
+export function HomeHead({lang}: {lang: Lang}) {
+    return (
+        <>
+            {/* textura Země se stáhne souběžně s JS (three.js ji načítá s crossOrigin=anonymous); React ji přesune do <head> */}
+            <link rel="preload" href="/textures/earth-1024.webp" as="image" type="image/webp" crossOrigin="anonymous" fetchPriority="high"/>
+            <JsonLd id="ld-home" data={homeJsonLd(lang)}/>
+        </>
+    );
+}
+
 export function RootDocument({lang, children}: {lang: Lang; children: React.ReactNode}) {
     return (
         <html lang={lang} dir="ltr">
@@ -214,19 +319,15 @@ export function RootDocument({lang, children}: {lang: Lang; children: React.Reac
                     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
                     rel="stylesheet"
                 />
-                {/* textura Země se stáhne souběžně s JS (three.js ji načítá s crossOrigin=anonymous) */}
-                <link rel="preload" href="/textures/earth-1024.webp" as="image" type="image/webp" crossOrigin="anonymous" fetchPriority="high"/>
                 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt"/>
+                <link rel="alternate" type="application/pdf" href={CV_PDF.en} hrefLang="en" title="CV (PDF, English)"/>
+                <link rel="alternate" type="application/pdf" href={CV_PDF.cs} hrefLang="cs" title="Životopis (PDF, česky)"/>
             </head>
             <body>
                 <div className="root">
                     {children}
                 </div>
-                <script
-                    id="ld-profile"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd(lang))}}
-                />
+                <JsonLd id="ld-profile" data={{"@context": "https://schema.org", "@graph": personLd(lang)}}/>
             </body>
         </html>
     );

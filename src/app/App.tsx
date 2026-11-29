@@ -12,6 +12,7 @@ import {FsdButton, FsdOverlay, unlockVoice, useFsd} from "./Fsd";
 import {DemoFeed, DemoViewer} from "./Demo";
 import {playBlip, playTransition, useSound} from "./sound";
 import {LANG_PATH, Lang} from "./i18n";
+import {CV_PATH, CV_PDF} from "./cvLinks";
 import {
     DemoItem,
     ProjectKind,
@@ -248,9 +249,10 @@ const MachineReadableProfile: React.FC = () => {
                 <strong>Lokalita:</strong> {t("contact.location.value")}.
             </p>
             <p>
-                <strong>Zkušenosti:</strong> programuje od 12 let, nejvíc ho baví realtime webové aplikace, teď se zaměřuje na AI a posouvání jejích limitů. 6+ let v produkci. Backend vývojář ve Worldee.com od 2019.{" "}
+                <strong>Zkušenosti:</strong> programuje skoro 20 let. Od 2019 Head of Backend Development ve Worldee.com (travel platforma; hlavní vývojář a code reviewer, 8 162 commitů), předtím Software Developer v Quadientu (2018–2020). Poslední 2 roky naplno AI-assisted vývoj (Claude Code, MCP, agenti), autor orchestrátoru WorkMux. Autor DI knihovny Ironbean — silná znalost návrhových vzorů a architektury.{" "}
                 <strong>Expert:</strong> PHP 8.4, Nette, TypeScript, Node.js.{" "}
-                <strong>Strong:</strong> C#/.NET, React, MobX, Next.js, AWS, Docker, MySQL, PostgreSQL, Redis, ScyllaDB.
+                <strong>Strong:</strong> C#/.NET, React, MobX, Next.js, AWS, Docker, Kubernetes, MySQL, PostgreSQL, Redis, ScyllaDB.{" "}
+                <strong>CV:</strong> killov.github.io/en/cv/ (PDF: killov.github.io/cv/Zdenek-Mazurak-CV.pdf).
             </p>
             <p>
                 <strong>Vlastní projekty:</strong> WorkMux (AI agenti, každý s vlastním Docker Compose stackem na vlastním stroji, www.workmux.com), Drive (multiplayer 3D jízda po Česku, drive.in.workmux.com), Ironbean (DI knihovna na npm, 7⭐), Nowity (realtime framework nad PostgreSQL a MobX, na něm multi-tenant CMS Nowity Space), OverCup (online deskovky pro dva, www.overcup.net), ArmyGame (online strategie, zatím nevydaná).
@@ -1184,6 +1186,10 @@ function Experience() {
                         <p className={`${style.heroTagline} ${style.item}`} style={{"--i": 3} as React.CSSProperties}>{t("hero.tagline")}</p>
                         <div className={`${style.heroCta} ${style.item}`} style={{"--i": 4} as React.CSSProperties}>
                             <a className={style.btnPrimary} href={`mailto:${profile.emails[0]}`}>{t("hero.cta.contact")}</a>
+                            <a className={style.btnGhost} href={CV_PATH[lang]}>{t("hero.cta.cv")}</a>
+                            <a className={style.btnGhost} href={CV_PDF[lang]} download>
+                                <span aria-hidden="true">⤓</span> PDF
+                            </a>
                             <a className={style.btnGhost} href={profile.github} target="_blank" rel="noreferrer">
                                 {t("hero.cta.github")} <span aria-hidden="true">→</span>
                             </a>
@@ -1393,8 +1399,13 @@ function Experience() {
                                 <div className={style.contactLabel}>{t("contact.location.label")}</div>
                                 <div className={style.contactValue}>{t("contact.location.value")}</div>
                             </div>
+                            <div className={`${style.contactItem} ${style.item}`} style={{"--i": 6} as React.CSSProperties} data-contact="cv">
+                                <div className={style.contactLabel}>{t("contact.cv.label")}</div>
+                                <a className={style.contactLink} href={CV_PDF[lang]} download>{t("hero.cta.pdf")}</a>
+                                <a className={style.contactLink} href={CV_PATH[lang]}>{t("contact.cv.web")} →</a>
+                            </div>
                         </div>
-                        <footer className={`${style.footer} ${style.item}`} style={{"--i": 6} as React.CSSProperties}>
+                        <footer className={`${style.footer} ${style.item}`} style={{"--i": 7} as React.CSSProperties}>
                             <span>© Zdeněk Mazurák · {new Date().getFullYear()}</span>
                             <span className={style.footerMeta}>killov.github.io</span>
                         </footer>
