@@ -249,7 +249,7 @@ const MachineReadableProfile: React.FC = () => {
                 <strong>Lokalita:</strong> {t("contact.location.value")}.
             </p>
             <p>
-                <strong>Zkušenosti:</strong> programuje skoro 20 let. Od 2019 Head of Backend Development ve Worldee.com (travel platforma; hlavní vývojář a code reviewer, 8 162 commitů), předtím Software Developer v Quadientu (2018–2020). Poslední 2 roky naplno AI-assisted vývoj (Claude Code, MCP, agenti), autor orchestrátoru WorkMux. Autor DI knihovny Ironbean — silná znalost návrhových vzorů a architektury.{" "}
+                <strong>Zkušenosti:</strong> programuje skoro 20 let. Od 2019 Head of Backend Development ve Worldee.com (travel platforma; hlavní autor backendu a code reviewer, 86 ze 130 služeb), předtím Software Developer v Quadientu (2018–2020). Poslední 2 roky naplno AI-assisted vývoj (Claude Code, MCP, agenti), autor orchestrátoru WorkMux. Autor DI knihovny Ironbean — silná znalost návrhových vzorů a architektury.{" "}
                 <strong>Expert:</strong> PHP 8.4, Nette, TypeScript, Node.js.{" "}
                 <strong>Strong:</strong> C#/.NET, React, MobX, Next.js, AWS, Docker, Kubernetes, MySQL, PostgreSQL, Redis, ScyllaDB.{" "}
                 <strong>CV:</strong> killov.github.io/en/cv/ (PDF: killov.github.io/cv/Zdenek-Mazurak-CV.pdf).

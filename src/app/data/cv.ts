@@ -65,15 +65,15 @@ const en: Cv = {
     subline: "PHP · TypeScript · C#/.NET · AI-native development — Head of Backend Development at Worldee",
     location: "Olomouc, Czechia · remote",
     summary: [
-        "Hands-on senior engineer with <strong>almost 20 years of programming</strong> and <strong>7 years building a production travel platform</strong>. At Worldee I'm the <strong>#1 backend contributor</strong> of the core monolith — 8,162 commits, 700+ pull requests, 86 of its 130 backend services — across PHP/Nette, React/TypeScript, C#/.NET and AWS.",
+        "Hands-on senior engineer with <strong>almost 20 years of programming</strong> and <strong>7 years building a production travel platform</strong>. At Worldee I'm the <strong>main backend author</strong> of the core monolith — 86 of its 130 backend services — across PHP/Nette, React/TypeScript, C#/.NET and AWS.",
         "Having run the project, not just coded it, I think in business terms: I turn product goals into priorities and estimates, discuss trade-offs with product and management and ship what moves the business — tour sales, payments, flights, upsells — without breaking production.",
-        "For the last two years I've been all-in on <strong>AI-native development</strong>: I work with Claude Code, MCP servers and parallel agents every day and build my own agent orchestrator, <strong>WorkMux</strong>. That's 5,500+ commits to my own projects in the last 12 months — more than in the decade before — and I still review and verify everything that ships.",
+        "For the last two years I've been all-in on <strong>AI-native development</strong>: I work with Claude Code, MCP servers and parallel agents every day and build my own agent orchestrator, <strong>WorkMux</strong>. Running several agents in parallel makes me many times faster than before — and I still review and verify everything that ships.",
     ],
     stats: [
         {value: "~20", label: "years of programming"},
-        {value: "7", label: "years at Worldee, #1 backend author"},
-        {value: "8,162", label: "commits to the Worldee monolith"},
-        {value: "5,500+", label: "commits in 12 months with AI agents"},
+        {value: "7", label: "years at Worldee, main backend author"},
+        {value: "86/130", label: "Worldee backend services I built"},
+        {value: "100k+", label: "downloads of my open-source libraries"},
     ],
     experience: [
         {
@@ -83,13 +83,13 @@ const en: Cv = {
             where: "Olomouc / remote · travel platform for planning and selling trips",
             from: "2019",
             to: null,
-            intro: "Core backend engineer of the production monolith (PHP/Nette, React/TypeScript, C#/.NET) since its first API commit in 2019 — from requirements and estimates to deployment and production support.",
+            intro: "Core backend engineer of the production monolith (PHP/Nette, React/TypeScript, C#/.NET) since its first API in 2019 — from requirements and estimates to deployment and production support.",
             groups: [
                 {
                     title: "Ownership & leadership",
                     items: [
-                        "<strong>#1 backend contributor</strong>: 43% of all backend commits (57% through 2023), 86 of 130 backend service modules and 562 of 946 database migrations.",
-                        "Technical authority for the backend and its main reviewer (160+ reviewed PRs): introduced PHPStan, server-side test suites, the Docker dev environment and the in-house DB migration tool.",
+                        "<strong>Main backend author</strong>: founded and built 86 of 130 backend service modules and 562 of 946 database migrations.",
+                        "Technical authority for the backend and its main reviewer: introduced PHPStan, server-side test suites, the Docker dev environment and the in-house DB migration tool.",
                         "Work directly with product and management — business goals into tickets, estimates and priorities (ClickUp/Jira → Linear) — and keep production healthy: fast incident diagnosis, GC/OOM and timeout tuning, quick rollbacks.",
                     ],
                 },
@@ -116,8 +116,8 @@ const en: Cv = {
                     items: [
                         "LLM features: OpenAI/Gemini content generation, translations and audio guides, AI extraction of PDF vouchers and e-mails.",
                         "Built an <strong>OAuth2 MCP server</strong> and an AI agent that edits customers' trips; set up Claude Code devcontainers and skills for the team.",
-                        "Contributor to the C#/.NET <strong>FlightService</strong> microservice (ScyllaDB, PostgreSQL, Wolverine/SQS) — 286 commits; bank payment matching via KB OAuth.",
-                        "Agentic workflow nearly doubled my throughput: ~98 → ~185 commits per month.",
+                        "Contributor to the C#/.NET <strong>FlightService</strong> microservice (ScyllaDB, PostgreSQL, Wolverine/SQS); bank payment matching via KB OAuth.",
+                        "Agentic workflow with Claude Code made me markedly faster at delivering features end to end.",
                     ],
                 },
             ],
@@ -146,7 +146,7 @@ const en: Cv = {
             url: "https://www.workmux.com",
             role: "founder & sole developer",
             period: "2025 –",
-            desc: "AI agent orchestrator for developers: every agent (Claude Code, Codex) gets its own isolated Docker Compose stack, web terminal and diff review that loops back to the agent — on your machine, driven from a browser or phone. Remote host agent over multiplexed mTLS WebSockets, multi-tenant cloud, OAuth-secured MCP API with 600+ tools, Electron app. <strong>3,600+ commits in 6.5 months</strong> backed by ~4,700 automated test files. This CV was built with it.",
+            desc: "AI agent orchestrator for developers: every agent (Claude Code, Codex) gets its own isolated Docker Compose stack, web terminal and diff review that loops back to the agent — on your machine, driven from a browser or phone. Remote host agent over multiplexed mTLS WebSockets, multi-tenant cloud, OAuth-secured MCP API with 600+ tools, Electron app, backed by ~4,700 automated test files. This CV was built with it.",
             stack: ["TypeScript", "Next.js", "Bun", "Docker", "PostgreSQL", "Redis", "Electron", "MCP"],
         },
         {
@@ -233,15 +233,15 @@ const cs: Cv = {
     subline: "PHP · TypeScript · C#/.NET · AI-native vývoj — Head of Backend Development ve Worldee",
     location: "Olomouc · remote",
     summary: [
-        "Senior vývojář, který kód píše, ne jen řídí: <strong>programuju skoro 20 let</strong> a <strong>7 let stavím produkční travel platformu</strong>. Ve Worldee jsem <strong>hlavní autor backendu</strong> — 8 162 commitů, 700+ pull requestů, 86 ze 130 backendových služeb — napříč PHP/Nette, React/TypeScriptem, C#/.NET a AWS.",
+        "Senior vývojář, který kód píše, ne jen řídí: <strong>programuju skoro 20 let</strong> a <strong>7 let stavím produkční travel platformu</strong>. Ve Worldee jsem <strong>hlavní autor backendu</strong> — 86 ze 130 backendových služeb — napříč PHP/Nette, React/TypeScriptem, C#/.NET a AWS.",
         "Projekt jsem i řídil, takže myslím byznysově: z cílů produktu dělám priority a odhady, s produktem a vedením řeším kompromisy a dodávám to, co firmě vydělává — prodej zájezdů, platby, letenky, upsely — bez rozbití produkce.",
-        "Poslední dva roky jedu naplno v <strong>AI-native vývoji</strong>: s Claude Code, MCP servery a paralelními agenty pracuju denně a stavím vlastní orchestrátor agentů <strong>WorkMux</strong>. Za posledních 12 měsíců přes 5 500 commitů ve vlastních projektech — víc než za celých 10 let předtím — a všechno, co jde ven, si pořád ověřím.",
+        "Poslední dva roky jedu naplno v <strong>AI-native vývoji</strong>: s Claude Code, MCP servery a paralelními agenty pracuju denně a stavím vlastní orchestrátor agentů <strong>WorkMux</strong>. Díky více agentům paralelně jsem několikanásobně rychlejší než dřív — a všechno, co jde ven, si pořád ověřím.",
     ],
     stats: [
         {value: "~20", label: "let programování"},
         {value: "7", label: "let ve Worldee, hlavní autor backendu"},
-        {value: "8 162", label: "commitů v monolitu Worldee"},
-        {value: "5 500+", label: "commitů za rok s AI agenty"},
+        {value: "86/130", label: "backendových služeb Worldee jsem postavil"},
+        {value: "100k+", label: "stažení mých open-source knihoven"},
     ],
     experience: [
         {
@@ -251,13 +251,13 @@ const cs: Cv = {
             where: "Olomouc / remote · travel platforma pro plánování a prodej cest",
             from: "2019",
             to: null,
-            intro: "Hlavní backendový vývojář produkčního monolitu (PHP/Nette, React/TypeScript, C#/.NET) od prvního API commitu v roce 2019 — od zadání a odhadů po nasazení a provoz.",
+            intro: "Hlavní backendový vývojář produkčního monolitu (PHP/Nette, React/TypeScript, C#/.NET) od prvního API v roce 2019 — od zadání a odhadů po nasazení a provoz.",
             groups: [
                 {
                     title: "Odpovědnost a vedení",
                     items: [
-                        "<strong>Hlavní autor backendu</strong>: 43 % všech backendových commitů (do 2023 57 %), 86 ze 130 backendových služeb a 562 z 946 databázových migrací.",
-                        "Technická autorita backendu a jeho hlavní reviewer (160+ zrecenzovaných PR): zavedl jsem PHPStan, serverové testy, Docker dev prostředí a vlastní nástroj na DB migrace.",
+                        "<strong>Hlavní autor backendu</strong>: založil a postavil jsem 86 ze 130 backendových služeb a 562 z 946 databázových migrací.",
+                        "Technická autorita backendu a jeho hlavní reviewer: zavedl jsem PHPStan, serverové testy, Docker dev prostředí a vlastní nástroj na DB migrace.",
                         "Pracuju přímo s produktem a vedením — z byznysových cílů tickety, odhady a priority (ClickUp/Jira → Linear) — a držím produkci zdravou: rychlá diagnostika incidentů, ladění GC/OOM a timeoutů, rychlé revert-y.",
                     ],
                 },
@@ -284,8 +284,8 @@ const cs: Cv = {
                     items: [
                         "LLM funkce: generování obsahu, překlady a audio průvodci přes OpenAI/Gemini, AI vytěžování PDF voucherů a e-mailů.",
                         "Postavil jsem <strong>OAuth2 MCP server</strong> a AI agenta, který upravuje zákazníkům tripy; pro tým nastavil Claude Code devcontainery a skilly.",
-                        "Přispívám do C#/.NET mikroservisy <strong>FlightService</strong> (ScyllaDB, PostgreSQL, Wolverine/SQS) — 286 commitů; párování bankovních plateb přes KB OAuth.",
-                        "Práce s agenty mi skoro zdvojnásobila tempo: z ~98 na ~185 commitů měsíčně.",
+                        "Přispívám do C#/.NET mikroservisy <strong>FlightService</strong> (ScyllaDB, PostgreSQL, Wolverine/SQS); párování bankovních plateb přes KB OAuth.",
+                        "Díky agentnímu workflow s Claude Code dodávám featury od zadání po produkci výrazně rychleji.",
                     ],
                 },
             ],
@@ -314,7 +314,7 @@ const cs: Cv = {
             url: "https://www.workmux.com",
             role: "zakladatel a jediný vývojář",
             period: "2025 –",
-            desc: "Orchestrátor AI agentů pro vývojáře: každý agent (Claude Code, Codex) má vlastní izolovaný Docker Compose stack, webový terminál a review diffů, které se vrací agentovi — na tvém stroji, ovládané z prohlížeče i mobilu. Vzdálený agent přes multiplexované mTLS WebSockety, multi-tenant cloud, MCP API za OAuth s 600+ nástroji, Electron. <strong>3 600+ commitů za 6,5 měsíce</strong> a ~4 700 souborů automatických testů. Tenhle životopis vznikl v něm.",
+            desc: "Orchestrátor AI agentů pro vývojáře: každý agent (Claude Code, Codex) má vlastní izolovaný Docker Compose stack, webový terminál a review diffů, které se vrací agentovi — na tvém stroji, ovládané z prohlížeče i mobilu. Vzdálený agent přes multiplexované mTLS WebSockety, multi-tenant cloud, MCP API za OAuth s 600+ nástroji, Electron a ~4 700 souborů automatických testů. Tenhle životopis vznikl v něm.",
             stack: ["TypeScript", "Next.js", "Bun", "Docker", "PostgreSQL", "Redis", "Electron", "MCP"],
         },
         {

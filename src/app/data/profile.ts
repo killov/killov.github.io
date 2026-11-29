@@ -115,7 +115,7 @@ export const about: AboutCopy = {
     stats: [
         {id: "years", value: "~20", labelKey: "about.stat.years"},
         {id: "repos", value: "38", labelKey: "about.stat.repos"},
-        {id: "commits", value: "8 162", labelKey: "about.stat.commits"},
+        {id: "commits", value: "86", labelKey: "about.stat.commits"},
         {id: "stars", value: "7⭐", labelKey: "about.stat.stars"},
     ],
 };

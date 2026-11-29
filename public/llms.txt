@@ -15,11 +15,11 @@ Czech: https://killov.github.io/ · English: https://killov.github.io/en/
 ## Summary
 
 - Almost 20 years of programming — own browser games and websites long before GitHub (oldest repo history 2015), professionally since 2018.
-- Worldee.com (2019 – present), Head of Backend Development: #1 backend contributor of the production monolith — 8,162 commits, 700+ pull requests, 43 % of all backend commits, 86 of 130 backend services, 562 of 946 DB migrations; main backend reviewer.
+- Worldee.com (2019 – present), Head of Backend Development: main backend author of the production monolith — 86 of 130 backend services, 562 of 946 DB migrations; main backend reviewer.
 - Built at Worldee: REST API for the mobile app from scratch, tour sales & ordering on a state machine, Stripe payments (links, webhooks, deposits, QR), flight/hotel/car-rental integrations (Kiwi, Skyscanner, TravelFusion, RateHawk, DiscoverCars), in-app subscriptions, Firebase push, chat, Public API, event-driven Pub/Sub over RabbitMQ + AWS SQS, PHP 7 → 8.4 upgrades, PHPStan, Docker dev env; since 2024 LLM features (OpenAI, Gemini), an OAuth2 MCP server and AI agent for trips, contributions to the C#/.NET FlightService.
 - Business thinking from running the project: priorities, estimates, trade-offs with product and management.
 - Quadient (2018 – 2020), Software Developer in an international product team.
-- Last two years all-in on AI-native development (Claude Code, MCP, parallel agents): 5,500+ commits to own projects in the last 12 months; agentic workflow ~doubled throughput at Worldee (~98 → ~185 commits/month).
+- Last two years all-in on AI-native development (Claude Code, MCP, parallel agents), which makes him many times faster than before.
 - Deep knowledge of design patterns from building the IoC container Ironbean (scopes, factories, proxies, plugins, testing container).
 - Education: Bc. Computer Science, Palacký University Olomouc (2015 – 2019); electrical engineering, VOŠ a SPŠE Olomouc (2011 – 2015).
 - Languages: Czech (native), English (professional, technical).
@@ -39,7 +39,7 @@ Czech: https://killov.github.io/ · English: https://killov.github.io/en/
 
 ## Projects
 
-- [WorkMux](https://www.workmux.com) — AI agent orchestrator for developers: every agent (Claude Code, Codex) gets its own isolated Docker Compose stack, web terminal and PR-style diff review, on your own machine, controlled from browser or phone; remote agent over mTLS, multi-tenant cloud, OAuth MCP API, Electron. 3,600+ commits in 6.5 months.
+- [WorkMux](https://www.workmux.com) — AI agent orchestrator for developers: every agent (Claude Code, Codex) gets its own isolated Docker Compose stack, web terminal and PR-style diff review, on your own machine, controlled from browser or phone; remote agent over mTLS, multi-tenant cloud, OAuth MCP API, Electron.
 - [Ironbean](https://github.com/killov/ironbean) — open-source DI/IoC container for TypeScript (npm), 6-package monorepo, 26 releases, ~15k npm downloads/year, 7⭐; used in Worldee production.
 - Nowity / Nowity Space — realtime data framework over PostgreSQL logical replication + MobX; multi-tenant CMS and Next.js hosting on top.
 - SecondBrain — Notion-style knowledge base with its own OAuth 2.1 server and a 74-tool MCP server.
