@@ -62,18 +62,16 @@ export interface Cv {
 
 const en: Cv = {
     headline: "Senior Full-stack / Backend Engineer",
-    subline: "PHP · TypeScript · C#/.NET · AI-native development — Head of Backend Development at Worldee",
+    subline: "PHP · TypeScript · C#/.NET · Head of Backend Development at Worldee",
     location: "Olomouc, Czechia · remote",
     summary: [
-        "Hands-on senior engineer with <strong>almost 20 years of programming</strong> and <strong>7 years building a production travel platform</strong>. At Worldee I'm the <strong>main backend author</strong> of the core monolith — 86 of its 130 backend services — across PHP/Nette, React/TypeScript, C#/.NET and AWS.",
-        "Having run the project, not just coded it, I think in business terms: I turn product goals into priorities and estimates, discuss trade-offs with product and management and ship what moves the business — tour sales, payments, flights, upsells — without breaking production.",
-        "For the last two years I've been all-in on <strong>AI-native development</strong>: I work with Claude Code, MCP servers and parallel agents every day and build my own agent orchestrator, <strong>WorkMux</strong>, which can run a whole company. Running several agents in parallel makes me many times faster than before — and I still review and verify everything that ships.",
+        "I've worked on Worldee since 2019. I built the mobile API and the booking system customers use to order and pay for tours. Most of my backend work is in PHP and Nette. I also contribute to the flight service in C#.",
+        "I work with the product team to decide what to build, estimate the work and support it in production. I develop WorkMux and use it in my day-to-day work to assign tasks to AI agents and review the code they propose.",
     ],
     stats: [
         {value: "~20", label: "years of programming"},
-        {value: "7", label: "years at Worldee, main backend author"},
+        {value: "7", label: "years at Worldee"},
         {value: "86/130", label: "Worldee backend services I built"},
-        {value: "100k+", label: "downloads of my open-source libraries"},
     ],
     experience: [
         {
@@ -83,14 +81,14 @@ const en: Cv = {
             where: "Olomouc / remote · travel platform for planning and selling trips",
             from: "2019",
             to: null,
-            intro: "Core backend engineer of the production monolith (PHP/Nette, React/TypeScript, C#/.NET) since its first API in 2019 — from requirements and estimates to deployment and production support.",
+            intro: "My work spans API design, implementation, deployment and production support.",
             groups: [
                 {
                     title: "Ownership & leadership",
                     items: [
-                        "<strong>Main backend author</strong>: founded and built 86 of 130 backend service modules and 562 of 946 database migrations.",
-                        "Technical authority for the backend and its main reviewer: introduced PHPStan, server-side test suites, the Docker dev environment and the in-house DB migration tool.",
-                        "Work directly with product and management — business goals into tickets, estimates and priorities (ClickUp/Jira → Linear) — and keep production healthy: fast incident diagnosis, GC/OOM and timeout tuning, quick rollbacks.",
+                        "I wrote 86 of the 130 service modules in the backend monolith and 562 of its 946 database migrations.",
+                        "I review backend changes and introduced PHPStan, server-side tests, a Docker development environment and a database migration tool.",
+                        "I investigate memory exhaustion and timeouts in production and roll back releases when needed.",
                     ],
                 },
                 {
@@ -117,7 +115,6 @@ const en: Cv = {
                         "LLM features: OpenAI/Gemini content generation, translations and audio guides, AI extraction of PDF vouchers and e-mails.",
                         "Built an <strong>OAuth2 MCP server</strong> and an AI agent that edits customers' trips; set up Claude Code devcontainers and skills for the team.",
                         "Contributor to the C#/.NET <strong>FlightService</strong> microservice (ScyllaDB, PostgreSQL, Wolverine/SQS); bank payment matching via KB OAuth.",
-                        "Agentic workflow with Claude Code made me markedly faster at delivering features end to end.",
                     ],
                 },
             ],
@@ -133,7 +130,7 @@ const en: Cv = {
             groups: [
                 {
                     items: [
-                        "Web development (JavaScript/TypeScript) in an international product team.",
+                        "I worked on the backend in Java with Spring and on the web application in JavaScript and TypeScript as part of an international product team.",
                         "First big-company experience — agile process, code reviews, a large shared codebase — in parallel with my start at Worldee.",
                     ],
                 },
@@ -146,7 +143,7 @@ const en: Cv = {
             url: "https://www.workmux.com",
             role: "founder & sole developer",
             period: "2025 –",
-            desc: "AI agent orchestrator for developers and whole companies. Every agent (Claude Code, Codex) gets an isolated Docker Compose stack and PR-style diff review that loops back to it — on your machine, from a browser or phone. On top: AI bots as employees, org chart, OKR goals linked to tasks, task boards and bot meetings with people. Remote agent over mTLS, multi-tenant cloud, OAuth MCP API with 600+ tools, Electron; ~4,700 automated test files. This CV was built with it.",
+            desc: "WorkMux runs coding agents in separate Docker Compose environments. Developers can review changes in a browser and send feedback directly to the agent. Teams can link tasks to company goals.",
             stack: ["TypeScript", "Next.js", "Bun", "Docker", "PostgreSQL", "Redis", "Electron", "MCP"],
         },
         {
@@ -154,7 +151,7 @@ const en: Cv = {
             url: "https://github.com/killov/ironbean",
             role: "author, open source",
             period: "2020 –",
-            desc: "Dependency-injection / IoC container for TypeScript: constructor, property and method injection, singleton/prototype lifecycles, factories, typed tokens, hierarchical scopes, Proxy-based lazy injection, multi-binding, plugins and a testing container with automocks. 6-package monorepo (React, React Router, Jest, Jasmine), 26 releases, <strong>~15k npm downloads a year</strong>; used in Worldee's production frontend.",
+            desc: "Dependency-injection / IoC container for TypeScript: constructor, property and method injection, singleton/prototype lifecycles, factories, typed tokens, hierarchical scopes, Proxy-based lazy injection, multi-binding, plugins and a testing container with automocks. 6-package monorepo (React, React Router, Jest, Jasmine), 26 releases. Worldee uses Ironbean in its production frontend.",
             stack: ["TypeScript", "DI / IoC", "React", "Jest"],
         },
         {
@@ -182,12 +179,12 @@ const en: Cv = {
             name: "PHP open source",
             url: "https://packagist.org/packages/killov/",
             role: "author",
-            desc: "Sign in with Apple for PHP (~52k Packagist downloads) and a PHPStan extension banning loose comparisons (~48k downloads).",
+            desc: "Sign in with Apple for PHP and a PHPStan extension banning loose comparisons.",
             stack: ["PHP", "PHPStan"],
         },
     ],
     skills: [
-        {title: "Backend", items: ["PHP 8.4", "Nette", "Latte", "C#/.NET", "Node.js", "Bun", "REST & OpenAPI"]},
+        {title: "Backend", items: ["PHP 8.4", "Nette", "Latte", "C#/.NET", "Java", "Spring", "Node.js", "Bun", "REST & OpenAPI"]},
         {title: "Frontend & mobile", items: ["TypeScript", "React", "Next.js", "MobX", "Three.js", "Flutter/Dart"]},
         {title: "Data & messaging", items: ["MySQL", "PostgreSQL", "ScyllaDB", "Redis", "RabbitMQ", "SQS"]},
         {title: "Cloud & DevOps", items: ["Docker", "Kubernetes/Helm", "Terraform", "AWS", "GitHub Actions", "Grafana", "Sentry"]},
@@ -197,11 +194,8 @@ const en: Cv = {
         {title: "Quality", items: ["Code review", "PHPStan", "Playwright", "Unit tests", "CI/CD"]},
     ],
     strengths: [
-        "<strong>Hands-on senior who can lead</strong> — owns the code, reviews the team",
-        "<strong>Business thinking</strong> — priorities, estimates, trade-offs with product",
-        "<strong>AI-native speed</strong> — parallel agents, verified output",
-        "<strong>Design patterns</strong> — IoC, factory, proxy, strategy, state machine, observer, plugins; learned deep by building Ironbean",
-        "<strong>Production reliability</strong> — calm, fast incident fixes",
+        "I discuss scope, priorities and estimates with product and management.",
+        "I review changes from colleagues and coding agents before deployment.",
     ],
     education: [
         {title: "Bc., Computer Science", school: "Palacký University Olomouc", period: "2015 – 2019"},
@@ -218,7 +212,7 @@ const en: Cv = {
         experience: "Experience",
         projects: "Selected projects",
         skills: "Skills",
-        strengths: "Strengths",
+        strengths: "How I work",
         education: "Education",
         languages: "Languages",
         beyond: "Beyond work",
@@ -230,18 +224,16 @@ const en: Cv = {
 
 const cs: Cv = {
     headline: "Senior full-stack / backend vývojář",
-    subline: "PHP · TypeScript · C#/.NET · AI-native vývoj — Head of Backend Development ve Worldee",
+    subline: "PHP · TypeScript · C#/.NET · Head of Backend Development ve Worldee",
     location: "Olomouc · remote",
     summary: [
-        "Senior vývojář, který kód píše, ne jen řídí: <strong>programuju skoro 20 let</strong> a <strong>7 let stavím produkční travel platformu</strong>. Ve Worldee jsem <strong>hlavní autor backendu</strong> — 86 ze 130 backendových služeb — napříč PHP/Nette, React/TypeScriptem, C#/.NET a AWS.",
-        "Projekt jsem i řídil, takže myslím byznysově: z cílů produktu dělám priority a odhady, s produktem a vedením řeším kompromisy a dodávám to, co firmě vydělává — prodej zájezdů, platby, letenky, upsely — bez rozbití produkce.",
-        "Poslední dva roky jedu naplno v <strong>AI-native vývoji</strong>: s Claude Code, MCP servery a paralelními agenty pracuju denně a stavím vlastní orchestrátor agentů <strong>WorkMux</strong>, ve kterém jde řídit celou firmu. Díky více agentům paralelně jsem několikanásobně rychlejší než dřív — a všechno, co jde ven, si pořád ověřím.",
+        "Od roku 2019 vyvíjím cestovní platformu Worldee. Napsal jsem API pro mobilní aplikaci a systém, přes který si zákazníci objednávají a platí zájezdy. Backend vyvíjím hlavně v PHP a Nette, v C# přispívám do služby pro letenky.",
+        "S produktovým týmem vybírám, co má smysl vyvinout, odhaduji pracnost a po nasazení se starám o provoz. Při běžné práci mi pomáhá WorkMux, který sám vyvíjím. Zadávám v něm úkoly AI agentům a kontroluji změny, které navrhnou.",
     ],
     stats: [
         {value: "~20", label: "let programování"},
-        {value: "7", label: "let ve Worldee, hlavní autor backendu"},
+        {value: "7", label: "let ve Worldee"},
         {value: "86/130", label: "backendových služeb Worldee jsem postavil"},
-        {value: "100k+", label: "stažení mých open-source knihoven"},
     ],
     experience: [
         {
@@ -251,14 +243,14 @@ const cs: Cv = {
             where: "Olomouc / remote · travel platforma pro plánování a prodej cest",
             from: "2019",
             to: null,
-            intro: "Hlavní backendový vývojář produkčního monolitu (PHP/Nette, React/TypeScript, C#/.NET) od prvního API v roce 2019 — od zadání a odhadů po nasazení a provoz.",
+            intro: "Navrhuji API, píšu a kontroluji kód a řeším provozní incidenty.",
             groups: [
                 {
                     title: "Odpovědnost a vedení",
                     items: [
-                        "<strong>Hlavní autor backendu</strong>: založil a postavil jsem 86 ze 130 backendových služeb a 562 z 946 databázových migrací.",
-                        "Technická autorita backendu a jeho hlavní reviewer: zavedl jsem PHPStan, serverové testy, Docker dev prostředí a vlastní nástroj na DB migrace.",
-                        "Pracuju přímo s produktem a vedením — z byznysových cílů tickety, odhady a priority (ClickUp/Jira → Linear) — a držím produkci zdravou: rychlá diagnostika incidentů, ladění GC/OOM a timeoutů, rychlé revert-y.",
+                        "V backendovém monolitu jsem napsal 86 ze 130 modulů služeb a 562 z 946 databázových migrací.",
+                        "Kontroluji změny v backendu. Zavedl jsem PHPStan, serverové testy, vývojové prostředí v Dockeru a nástroj pro databázové migrace.",
+                        "V produkci řeším nedostatek paměti a překročení časových limitů. Podle potřeby vracím nasazení na předchozí verzi.",
                     ],
                 },
                 {
@@ -285,7 +277,6 @@ const cs: Cv = {
                         "LLM funkce: generování obsahu, překlady a audio průvodci přes OpenAI/Gemini, AI vytěžování PDF voucherů a e-mailů.",
                         "Postavil jsem <strong>OAuth2 MCP server</strong> a AI agenta, který upravuje zákazníkům tripy; pro tým nastavil Claude Code devcontainery a skilly.",
                         "Přispívám do C#/.NET mikroservisy <strong>FlightService</strong> (ScyllaDB, PostgreSQL, Wolverine/SQS); párování bankovních plateb přes KB OAuth.",
-                        "Díky agentnímu workflow s Claude Code dodávám featury od zadání po produkci výrazně rychleji.",
                     ],
                 },
             ],
@@ -301,7 +292,7 @@ const cs: Cv = {
             groups: [
                 {
                     items: [
-                        "Webový vývoj (JavaScript/TypeScript) v mezinárodním produktovém týmu.",
+                        "V mezinárodním produktovém týmu jsem vyvíjel backend v Javě se Springem a webovou aplikaci v JavaScriptu a TypeScriptu.",
                         "První velká firma — agilní proces, code review, velká sdílená codebase — souběžně s nástupem do Worldee.",
                     ],
                 },
@@ -314,7 +305,7 @@ const cs: Cv = {
             url: "https://www.workmux.com",
             role: "zakladatel a jediný vývojář",
             period: "2025 –",
-            desc: "Orchestrátor AI agentů pro vývojáře i celé firmy. Každý agent (Claude Code, Codex) má izolovaný Docker Compose stack a review diffů jako pull request, které se vrací agentovi — na tvém stroji, z prohlížeče i mobilu. Nad tím AI boti jako zaměstnanci, firemní struktura, OKR cíle navázané na úkoly, úkolové desky a schůzky botů s lidmi. Vzdálený agent přes mTLS, multi-tenant cloud, MCP API za OAuth s 600+ nástroji, Electron; ~4 700 souborů automatických testů. Tenhle životopis vznikl v něm.",
+            desc: "WorkMux spouští vývojové agenty v oddělených prostředích Docker Compose. Vývojář si v prohlížeči projde změny a připomínky pošle přímo agentovi. Tým může úkoly propojit s firemními cíli.",
             stack: ["TypeScript", "Next.js", "Bun", "Docker", "PostgreSQL", "Redis", "Electron", "MCP"],
         },
         {
@@ -322,7 +313,7 @@ const cs: Cv = {
             url: "https://github.com/killov/ironbean",
             role: "autor, open source",
             period: "2020 –",
-            desc: "Dependency injection / IoC kontejner pro TypeScript: injekce konstruktorem, property i metodou, singleton/prototype životní cykly, factory, typované tokeny, hierarchické scopes, lazy injekce přes Proxy, multi-binding, pluginy a testovací kontejner s automocky. Monorepo 6 balíčků (React, React Router, Jest, Jasmine), 26 vydání, <strong>~15 tisíc stažení z npm ročně</strong>; běží v produkčním frontendu Worldee.",
+            desc: "Dependency injection / IoC kontejner pro TypeScript: injekce konstruktorem, property i metodou, singleton/prototype životní cykly, factory, typované tokeny, hierarchické scopes, lazy injekce přes Proxy, multi-binding, pluginy a testovací kontejner s automocky. Monorepo 6 balíčků (React, React Router, Jest, Jasmine), 26 vydání. Worldee používá Ironbean v produkčním frontendu.",
             stack: ["TypeScript", "DI / IoC", "React", "Jest"],
         },
         {
@@ -350,12 +341,12 @@ const cs: Cv = {
             name: "PHP open source",
             url: "https://packagist.org/packages/killov/",
             role: "autor",
-            desc: "Sign in with Apple pro PHP (~52 tisíc stažení z Packagistu) a PHPStan rozšíření zakazující volné porovnání (~48 tisíc stažení).",
+            desc: "Sign in with Apple pro PHP a PHPStan rozšíření zakazující volné porovnání.",
             stack: ["PHP", "PHPStan"],
         },
     ],
     skills: [
-        {title: "Backend", items: ["PHP 8.4", "Nette", "Latte", "C#/.NET", "Node.js", "Bun", "REST a OpenAPI"]},
+        {title: "Backend", items: ["PHP 8.4", "Nette", "Latte", "C#/.NET", "Java", "Spring", "Node.js", "Bun", "REST a OpenAPI"]},
         {title: "Frontend a mobil", items: ["TypeScript", "React", "Next.js", "MobX", "Three.js", "Flutter/Dart"]},
         {title: "Data a fronty", items: ["MySQL", "PostgreSQL", "ScyllaDB", "Redis", "RabbitMQ", "SQS"]},
         {title: "Cloud a DevOps", items: ["Docker", "Kubernetes/Helm", "Terraform", "AWS", "GitHub Actions", "Grafana", "Sentry"]},
@@ -365,11 +356,8 @@ const cs: Cv = {
         {title: "Kvalita", items: ["Code review", "PHPStan", "Playwright", "Unit testy", "CI/CD"]},
     ],
     strengths: [
-        "<strong>Hands-on senior, který umí vést</strong> — vlastní kód, review týmu",
-        "<strong>Byznysové myšlení</strong> — priority, odhady, kompromisy s produktem",
-        "<strong>Rychlost s AI</strong> — paralelní agenti, ověřený výsledek",
-        "<strong>Návrhové vzory</strong> — IoC, factory, proxy, strategy, stavový automat, observer, pluginy; do hloubky díky Ironbeanu",
-        "<strong>Spolehlivá produkce</strong> — klidné a rychlé opravy incidentů",
+        "S produktovým týmem a vedením domlouvám rozsah práce, priority a odhady.",
+        "Před nasazením kontroluji změny od kolegů i kód vytvořený s pomocí AI.",
     ],
     education: [
         {title: "Bc., Informatika", school: "Univerzita Palackého v Olomouci", period: "2015 – 2019"},
@@ -389,7 +377,7 @@ const cs: Cv = {
         experience: "Praxe",
         projects: "Vybrané projekty",
         skills: "Dovednosti",
-        strengths: "Silné stránky",
+        strengths: "Jak pracuji",
         education: "Vzdělání",
         languages: "Jazyky",
         beyond: "Mimo práci",
